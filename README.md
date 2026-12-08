@@ -1,138 +1,58 @@
-# Locational Astrology / Astrocartography Map Generator
+# LocationalAstro
 
-A comprehensive interactive web application that generates professional astrocartography maps based on birth data. Shows curved planetary lines across a world map indicating locations where planets were on specific angles (AC/DC/MC/IC) at the time of birth.
+A free astrocartography (locational astrology) map with a guided story mode and a blog. Live at <https://locationalastro.com>.
 
-## ✨ Features
+Enter a birth date, time and place. The site draws where each planet was rising (AC), setting (DC), overhead (MC) and underfoot (IC) at that moment, then walks through the lines chapter by chapter, flying the map to the cities each line passes.
 
-### 🌍 Interactive Mapping
-- Zoomable/pannable world map with Leaflet.js
-- **AC/DC curved lines and MC/IC straight longitude lines** for accurate astrocartography
-- **100 major world cities** displayed as red dots with hover tooltips
-- Floating legend with toggle control and planet visibility toggles
-- Mobile-optimized responsive design
+## Layout
 
-### 🪐 Complete Planetary Coverage
-- **13 celestial points**: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, North Node, Chiron, Lilith, Part of Fortune
-- **4 angles per planet**: Ascendant (AC), Descendant (DC), Midheaven (MC), Imum Coeli (IC)  
-- **52 total line types** with unique colors and symbols
-- **Line type labels** positioned at highest/lowest points of planetary lines
-- Visual planetary symbols placed along curved line paths
+| Path | What it is |
+|------|------------|
+| `index.html` | Home page and birth form |
+| `map.html` | The map: Story, Lines and Places tabs |
+| `locational-astrology.html` | Learn page |
+| `js/astro.js` | Calculation engine (no DOM; also runs in Node) |
+| `js/map.js`, `js/home.js`, `js/geo.js` | Page logic and place search |
+| `js/i18n.js` | English and Turkish strings |
+| `js/cities.js` | Reference cities for dots, story chapters and the shortlist |
+| `css/site.css` | All styles |
+| `vendor/` | Leaflet, Astronomy Engine, tz-lookup (copied from `node_modules`) |
+| `content/blog/` | Blog sources: `posts.json` and one HTML fragment per post |
+| `tools/build-blog.js` | Builds `blog/_data/` from `content/blog/` |
+| `blog/*.php`, `sitemap.php` | Serve posts, index, feed and sitemap according to publish dates |
+| `tests/engine_test.js` | Engine tests |
 
-### 🌟 Zodiac Integration
-- **Sun/Moon/Rising signs** displayed in header with detailed hover tooltips
-- **Complete zodiac calculations** with personality trait descriptions
-- **Real-time zodiac display** updated based on birth data
+## How the map is calculated
 
-### 🌐 Multi-Language Support
-- **Bilingual interface**: Full English and Turkish translations
-- **Smart language detection**: Automatically preserves language across pages
-- **Complete localization**: Planet names, zodiac signs, UI elements, and descriptions
-- **Flag-based language switcher** with actual country flag icons
+- Sun to Pluto come from [Astronomy Engine](https://github.com/cosinekitty/astronomy), rotated from J2000 to the true equator of date so they can be combined with Greenwich apparent sidereal time.
+- Chiron is integrated with Astronomy Engine's gravity simulator from JPL Horizons state vectors stored every ten years (1900 to 2060).
+- The North Node and Lilith are the mean points.
+- Lines are "in mundo": the overhead and underfoot lines are meridians; the rising and setting lines solve `cos H = -tan(lat) tan(dec)` at each latitude.
+- Birth clock time is converted to UTC using `tz-lookup` (coordinates to IANA zone) and the browser's `Intl` time zone database, so historical daylight saving is applied. A manual UTC offset can be supplied.
 
-### 🧭 Smart Location Features
-- **One-click geocoding** - enter any city name and get coordinates automatically
-- **URL sharing** - generate shareable links for your astrocartography maps
-- **Auto-load from URLs** - maps load automatically from shared parameters
-- **Map export** - save your astrology map as PNG image
+## Development
 
-### 📚 Professional Interpretations
-- **Detailed popup content** for each planetary line  
-- **52 unique interpretations** covering all planet-angle combinations
-- **Astrological insights** explaining the meaning of each line
-- **Technical data** including RA, Dec, and coordinate information
-
-### 📱 Modern User Experience
-- **Responsive breakpoints** for desktop, tablet, and mobile
-- **Touch-friendly interface** with optimized tap targets
-- **Glassmorphism UI design** with modern gradients and blur effects
-- **Keyboard shortcuts** (Enter key for geocoding)
-
-## 🛠️ Tech Stack
-
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript
-- **Mapping**: Leaflet.js for interactive world maps
-- **Geocoding**: Nominatim geocoding service
-- **Styling**: Custom CSS with glassmorphism effects
-- **Responsive**: Mobile-first design approach
-
-## 🚀 Local Development
-
-To run this project locally and avoid CORS issues:
-
-### Option 1: Use the provided batch file (Windows)
 ```bash
-# Double-click or run in terminal
-start-server.bat
+npm install
+node tests/engine_test.js      # engine checks
+node tools/build-blog.js       # rebuild blog pages after editing content/blog
+python -m http.server 8000     # static preview (blog index needs PHP)
 ```
 
-### Option 2: Python HTTP Server
-```bash
-# Navigate to project directory
-cd locationalastro
+The home, map and learn pages are static. The blog needs PHP because posts are scheduled.
 
-# Python 3.x
-python -m http.server 8000
+## Blog scheduling
 
-# Or Python 2.x
-python -m SimpleHTTPServer 8000
-```
+Each post in `content/blog/posts.json` has a `date`. The server shows a post, lists it on the index, and adds it to the feed and sitemap only once that date has arrived (US Eastern time). Before then its URL returns 404. Nothing needs to run on the publish date.
 
-### Option 3: Node.js HTTP Server
-```bash
-# Install http-server globally
-npm install -g http-server
+To add or reschedule a post: edit `posts.json` (and add `content/blog/<slug>.html` for a new one), run `node tools/build-blog.js`, and deploy.
 
-# Navigate to project directory and serve
-cd locationalastro
-http-server -p 8000
-```
+To preview scheduled posts on the live site, open `/blog/?preview=KEY`, where `KEY` is the value in `blog/_preview-key.php`. That file is created at deploy time and is not committed.
 
-Then open http://localhost:8000 in your browser.
+## Deploying
 
-## 🛠️ Tech Stack
-- **Frontend**: Pure HTML5, CSS3, JavaScript (ES6+) 
-- **Mapping**: Leaflet.js with OpenStreetMap tiles
-- **Geocoding**: OpenStreetMap Nominatim API (free, no API key required)
-- **Astronomy**: Astronomy Engine for precise planetary calculations
-- **Calculations**: Spherical trigonometry for curved astrocartography lines
-- **Export**: Leaflet-image plugin for PNG map export
-- **Internationalization**: Custom translation system with localStorage persistence
+The site is hosted on Hostinger shared hosting. Deploy the following as the web root: `.htaccess`, `*.html`, `sitemap.php`, `robots.txt`, `llms.txt`, `site.webmanifest`, `browserconfig.xml`, `favicon.ico`, `googleb5d379ff84439f56.html`, and the `css/`, `js/`, `vendor/`, `images/` and `blog/` directories. Sources, tests and `node_modules` are not deployed.
 
-## 🚀 Usage
+## Notes
 
-1. **Select Language**: Choose English 🇺🇸 or Turkish 🇹🇷 from the flag button
-2. **Open** `index.html` in any modern web browser
-3. **Enter your birth data** or use the pre-filled default values
-4. **Use geocoding**: Type a city name and coordinates will auto-populate
-5. **Generate map**: Click "Generate Map" to see your astrocartography chart
-6. **Explore**: Click any line for interpretations, toggle planets in legend
-7. **View cities**: Hover over red dots to see major world cities
-8. **Check zodiac**: View your Sun/Moon/Rising signs in the header
-9. **Save map**: Click 💾 to export your map as PNG image
-10. **Share**: Generate shareable URLs that preserve language and data
-
-## 🎯 Astrocartography Line Types
-
-- **MC (Midheaven)**: Where planets culminate at zenith - career/reputation themes
-- **IC (Imum Coeli)**: Where planets anti-culminate - home/family themes  
-- **AC (Ascendant)**: Where planets rise - identity/self-expression themes
-- **DC (Descendant)**: Where planets set - relationship/partnership themes
-
-## 🌟 What Makes This Special
-
-- **Bilingual support**: Complete Turkish and English localization
-- **Accurate curved lines**: Unlike simple parallel longitude lines, uses proper spherical calculations
-- **Professional interpretations**: Each line includes meaningful astrological guidance  
-- **Complete coverage**: All major planets plus lunar nodes, asteroids, and Part of Fortune
-- **Modern UX**: Glassmorphism design with instant tooltips and smooth animations
-- **No dependencies**: Runs completely offline after initial load
-- **Mobile-first**: Designed to work perfectly on all devices
-- **Export ready**: Save and share your personalized astrology maps
-
-## 🔮 Future Enhancements
-
-- Additional language support (Spanish, German, French)
-- Swiss Ephemeris integration for research-grade accuracy
-- Additional asteroids and Arabic parts
-- Advanced aspects and parans calculations
-- Historical ephemeris data for past centuries
+Astrology is a symbolic tradition without scientific support. The astronomy here is exact; the interpretations are offered for reflection.

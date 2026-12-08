@@ -4,152 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Astrocartography Map | LocationalAstro</title>
-    <meta name="description" content="View your personalized astrocartography map with planetary lines showing cosmic influences worldwide. Interactive astrocartography chart with detailed planetary line interpretations.">
-    <meta name="keywords" content="astrocartography map, astro cartography, astrocartography chart, location astrology, locational astrology, birth chart mapping, planetary lines, astrology map, astrocartography reading, planetary line map, astrology relocation, astrogeography, geographical astrology, astrocartography interpretation, where to live astrology">
-    <meta name="author" content="LocationalAstro">
+    <meta name="description" content="Your personal astrocartography map: planetary lines worldwide, a guided story of your strongest places, and a lookup for any town.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://locationalastro.com/map.html">
-    
-    <!-- Open Graph / Facebook Meta Tags -->
+
     <meta property="og:type" content="website">
-    <meta property="og:title" content="🗺️ My Personal Astrology Map | LocationalAstro">
-    <meta property="og:description" content="Discover where the stars align! Check out my personalized astrocartography map showing how planetary energies influence locations worldwide. ✨🌍">
+    <meta property="og:title" content="My astrocartography map | LocationalAstro">
+    <meta property="og:description" content="Where each planet was rising, setting, overhead and underfoot when I was born.">
     <meta property="og:image" content="https://locationalastro.com/images/social-share.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://locationalastro.com/map.html">
     <meta property="og:site_name" content="LocationalAstro">
-    <meta property="og:locale" content="en_US">
-    
-    <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="🗺️ My Personal Astrology Map | LocationalAstro">
-    <meta name="twitter:description" content="Discover where the stars align! Check out my personalized astrocartography map showing planetary energies worldwide. ✨🌍">
     <meta name="twitter:image" content="https://locationalastro.com/images/social-share.png">
-    <meta name="twitter:site" content="@locationalastro">
-    
-    <!-- Favicon and Logo Meta Tags -->
+
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="msapplication-TileColor" content="#6366f1">
-    <meta name="msapplication-config" content="/browserconfig.xml">
-    <meta name="theme-color" content="#0a0a1a">
-    
-    <!-- Fonts and Stylesheets -->
+    <meta name="theme-color" content="#080c18">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
-    <link rel="stylesheet" href="styles.css" />
-    
-    <!-- Google Analytics -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/css/site.css?v=3">
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-652WT4X6XV"></script>
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-652WT4X6XV');
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Birth details live in the query string; keep them out of analytics.
+      gtag('config', 'G-652WT4X6XV', { page_location: location.origin + location.pathname, page_referrer: document.referrer.split('?')[0] });
     </script>
 </head>
 <body class="map-page">
-    <!-- Navigation Header -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">
-                <img src="images/logo-small.png" alt="LocationalAstro" class="logo-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'">
-                <span class="logo-fallback" style="display:none">✨</span>
-                <span class="brand-text">LocationalAstro</span>
-            </a>
-            <div class="nav-links">
-                <div class="birth-data-inline">
-                    <div class="data-grid" id="dataGrid">
-                        <!-- Will be populated by JavaScript -->
-                    </div>
-                    <div class="horoscope-info" id="horoscopeInfo">
-                        <!-- Will be populated with sun/moon/rising signs -->
-                    </div>
-                </div>
-                <button id="saveMapBtn" class="save-icon-btn" title="Save map as image" style="display: none;">💾</button>
-                <a href="locational-astrology.html" class="nav-link" data-translate="nav-learn" style="color: white; text-decoration: none; margin-right: 1rem;">Learn</a>
-                <div class="language-switcher">
-                    <button id="langToggle" class="lang-btn" data-lang="en">
-                        <img src="https://flagcdn.com/20x15/us.png" alt="EN" class="flag-icon">
-                    </button>
-                </div>
+    <header class="map-bar">
+        <a class="brand" href="/"><img src="/images/logo-small.png" alt="LocationalAstro" width="32" height="32"><span>LocationalAstro</span></a>
+        <div class="chart-summary" id="chartSummary"></div>
+        <div class="map-actions">
+            <button class="icon-btn" id="shareBtn" type="button" data-i18n="map.share">Share</button>
+            <button class="icon-btn" id="saveBtn" type="button" data-i18n="map.save">Save image</button>
+            <a class="icon-btn primary" href="/#create" data-i18n="map.new">New map</a>
+            <button class="lang-btn" id="langBtn" type="button">TR</button>
+        </div>
+    </header>
+
+    <div class="map-shell">
+        <aside class="side" aria-label="Map guide">
+            <div class="tabs" role="tablist">
+                <button id="tab-story" role="tab" aria-selected="true" aria-controls="panel-story" type="button" data-i18n="map.tab.story">Story</button>
+                <button id="tab-lines" role="tab" aria-selected="false" aria-controls="panel-lines" type="button" data-i18n="map.tab.lines">Lines</button>
+                <button id="tab-places" role="tab" aria-selected="false" aria-controls="panel-places" type="button" data-i18n="map.tab.places">Places</button>
+            </div>
+            <div class="tab-panel" id="panel-story" role="tabpanel"></div>
+            <div class="tab-panel" id="panel-lines" role="tabpanel" hidden></div>
+            <div class="tab-panel" id="panel-places" role="tabpanel" hidden></div>
+        </aside>
+        <div id="map"></div>
+        <div class="map-empty" id="mapEmpty" hidden>
+            <div>
+                <h1 style="font-size:2rem" data-i18n="map.none.h">No birth details yet</h1>
+                <p class="muted" data-i18n="map.none.p">Create a map from the home page and it will appear here.</p>
+                <p><a class="btn btn-primary" href="/#create" data-i18n="map.none.btn">Create my map</a></p>
             </div>
         </div>
-    </nav>
-
-    <!-- Map Display Section -->
-    <section class="map-display-section">
-        <div class="container-full">
-            <div class="map-stage" id="map-stage">
-                <div id="map" class="astro-map"></div>
-
-                <!-- Sliding Legend Panel -->
-                <div class="legend-slider" id="legendSlider">
-                    <div class="legend-toggle" id="legendToggle">
-                        <span class="arrow-icon">►</span>
-                    </div>
-                    <div class="legend-panel" id="legendPanel">
-                        <div class="legend-grid">
-                            <div class="line-type" data-translate-title="ac-tooltip"><strong>AC</strong><span data-translate="rising-line">Rising line</span></div>
-                            <div class="line-type" data-translate-title="dc-tooltip"><strong>DC</strong><span data-translate="setting-line">Setting line</span></div>
-                            <div class="line-type" data-translate-title="mc-tooltip"><strong>MC</strong><span data-translate="overhead-line">Overhead line</span></div>
-                            <div class="line-type" data-translate-title="ic-tooltip"><strong>IC</strong><span data-translate="underfoot-line">Underfoot line</span></div>
-                        </div>
-                        <div class="planet-list" id="planetList"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hidden form for data persistence -->
-    <div style="display: none;">
-        <input type="date" id="birthDate">
-        <input type="time" id="birthTime">
-        <input type="text" id="birthLocation">
-        <input type="number" id="birthLat">
-        <input type="number" id="birthLon">
-        <input type="text" id="tzDisplay">
-        <input type="hidden" id="tzOffset">
-        <select id="coordinateSystem">
-            <option value="mundo">Mundo (Local Space)</option>
-            <option value="zodio">Zodio (Alternative)</option>
-        </select>
     </div>
 
-    <!-- Scripts -->
-    <!-- Emergency brake - MUST run before script.js -->
-    <script>
-        // Use more robust path detection for local files
-        var isMapPage = window.location.href.includes('map.html') || window.location.pathname.includes('map.html');
-        
-        if (isMapPage) {
-            window.mapPageInitialized = true;
-            window.isGeneratingMap = true;
-            
-            // Safety timeout to reset generating flag
-            setTimeout(function() {
-                window.isGeneratingMap = false;
-            }, 3000);
-        }
-    </script>
-    
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
-    <script src="https://unpkg.com/leaflet-image@0.4.0/leaflet-image.js"></script>
-    <script src="script.js"></script>
-    
-    <script>
-        // Clean HTML - All JavaScript logic moved to script.js
-    </script>
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/vendor/astronomy.min.js"></script>
+    <script src="/vendor/tz-lookup.js"></script>
+    <script src="/js/i18n.js?v=3"></script>
+    <script src="/js/cities.js?v=3"></script>
+    <script src="/js/astro.js?v=3"></script>
+    <script src="/js/geo.js?v=4"></script>
+    <script src="/js/map.js?v=3"></script>
 </body>
 </html>
