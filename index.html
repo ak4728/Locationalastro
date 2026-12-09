@@ -1,13 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang-alt="/tr/">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LocationalAstro | Free Astrocartography Map and Story Map</title>
-    <meta name="description" content="Free astrocartography map. Enter your birth date, time and place to see where each planet was rising, setting, overhead and underfoot, then follow a guided story map of your strongest places.">
+    <meta name="description" content="Free astrocartography calculator: see where each planet was rising, setting, overhead and underfoot when you were born, then follow a guided story map.">
     <meta name="author" content="LocationalAstro">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://locationalastro.com/">
+    <!--gen:hreflang-->
+    <link rel="alternate" hreflang="en" href="https://locationalastro.com/">
+    <link rel="alternate" hreflang="tr" href="https://locationalastro.com/tr/">
+    <link rel="alternate" hreflang="x-default" href="https://locationalastro.com/">
+    <!--/gen:hreflang-->
     <meta name="google-site-verification" content="4mLN0fWm04uZF8ep0f0x1_eyYMHJGuAdleQ3g3nEZZY">
 
     <meta property="og:type" content="website">
@@ -29,49 +34,35 @@
     <meta name="theme-color" content="#080c18">
     <link rel="alternate" type="application/rss+xml" title="LocationalAstro blog" href="/blog/feed.xml">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=3">
+    <link rel="preload" href="/vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/vendor/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=5">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-652WT4X6XV"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-652WT4X6XV', { page_referrer: document.referrer.split('?')[0] });
+      // Query strings can hold birth details or a preview key; keep them out of analytics.
+      gtag('config', 'G-652WT4X6XV', { page_location: location.origin + location.pathname, page_referrer: document.referrer.split('?')[0] });
+      // Load the analytics library after the page itself has finished loading.
+      window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-652WT4X6XV';
+        document.head.appendChild(s);
+      });
     </script>
 
+    <!--gen:ld-->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "name": "LocationalAstro",
-          "url": "https://locationalastro.com/",
-          "description": "Free astrocartography map with a guided story map of your planetary lines.",
-          "applicationCategory": "LifestyleApplication",
-          "operatingSystem": "Web",
-          "inLanguage": ["en", "tr"],
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Do I need an exact birth time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The lines depend on the angle of the sky, and the sky turns one degree every four minutes. A time that is off by an hour moves every line by roughly 1,600 km at the equator." } },
-            { "@type": "Question", "name": "How close do I need to be to a line?", "acceptedAnswer": { "@type": "Answer", "text": "Astrologers usually treat a line as strong within about 300 km and noticeable out to about 700 km. It is a gradient, not a border." } },
-            { "@type": "Question", "name": "Is astrocartography scientific?", "acceptedAnswer": { "@type": "Answer", "text": "The astronomy is real: the lines mark the true places where each planet was on the horizon or meridian when you were born. What that means for your life is astrology, a symbolic tradition without scientific support." } }
-          ]
-        }
-      ]
-    }
+    {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://locationalastro.com/#org","name":"LocationalAstro","url":"https://locationalastro.com/","logo":{"@type":"ImageObject","url":"https://locationalastro.com/images/android-chrome-512x512.png","width":512,"height":512},"sameAs":["https://bsky.app/profile/locationalastro.bsky.social","https://twitter.com/locationalastro"]},{"@type":"WebSite","@id":"https://locationalastro.com/#site","name":"LocationalAstro","url":"https://locationalastro.com/","publisher":{"@id":"https://locationalastro.com/#org"},"inLanguage":"en"},{"@type":"WebApplication","name":"LocationalAstro","url":"https://locationalastro.com/","description":"Free astrocartography calculator: a personal map of planetary lines with a guided story map.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"image":"https://locationalastro.com/images/social-share.png","screenshot":"https://locationalastro.com/images/sample-map.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Rising, setting, overhead and underfoot lines for 13 bodies: Sun, Moon, Mercury to Pluto, North Node, Chiron and Lilith","Positions from a full ephemeris, not approximations","Historical time zones and daylight saving time looked up automatically","Guided story map with the cities nearest each line and their distances","Place lookup that lists the lines within 700 km of any town","Computed in the browser; birth details are not stored on the server"],"publisher":{"@id":"https://locationalastro.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an exact birth time?","acceptedAnswer":{"@type":"Answer","text":"Yes. The lines depend on the angle of the sky, and the sky turns one degree every four minutes. A time that is off by an hour moves every line by roughly 1,600 km at the equator. If you only know the hour, treat your map as approximate."}},{"@type":"Question","name":"Is a line good or bad?","acceptedAnswer":{"@type":"Answer","text":"A line is an emphasis, not a verdict. Saturn can mean lonely years or the place you finally build something. The planet tells you the theme; what you do with it is yours."}},{"@type":"Question","name":"How close do I need to be to a line?","acceptedAnswer":{"@type":"Answer","text":"Astrologers usually treat a line as strong within about 300 km and noticeable out to about 700 km. It is a gradient, not a border."}},{"@type":"Question","name":"Is this scientific?","acceptedAnswer":{"@type":"Answer","text":"The astronomy is real: these are the true places where each planet was on the horizon or meridian when you were born. What that means for your life is astrology, a symbolic tradition without scientific support. Use it as a reflective lens, not as evidence."}},{"@type":"Question","name":"What happens to my birth data?","acceptedAnswer":{"@type":"Answer","text":"It stays in your browser and in the link you choose to share. The place search sends the text you type to the Open-Meteo geocoding service so it can suggest places. Your birth date and time are never sent to our servers."}}]}]}
     </script>
+    <!--/gen:ld-->
 </head>
 <body>
     <header class="nav">
         <div class="wrap nav-inner">
-            <a class="brand" href="/"><img src="/images/logo-small.png" alt="" width="36" height="36"><span>LocationalAstro</span></a>
+            <a class="brand" href="/"><img src="/images/logo-96.png" alt="" width="36" height="36"><span>LocationalAstro</span></a>
             <nav class="nav-links" aria-label="Main">
                 <a href="/#create" data-i18n="nav.create">Create map</a>
                 <a href="/locational-astrology.html" data-i18n="nav.learn">Learn</a>
@@ -85,19 +76,21 @@
         <section class="sky hero" id="create">
             <div class="wrap hero-grid">
                 <div>
-                    <p class="eyebrow" data-i18n="home.eyebrow">Astrocartography, calculated carefully</p>
+                    <p class="eyebrow" data-i18n="home.eyebrow">Free astrocartography calculator</p>
                     <h1 data-i18n="home.h1" data-i18n-html>Find the places that <em>fit your chart</em></h1>
                     <p class="lede" data-i18n="home.lede">Enter when and where you were born. We draw the lines where each planet was rising, setting, overhead or underfoot at that moment, then walk you through them as a story.</p>
                     <ul class="hero-points">
                         <li data-i18n="home.p1">Real planetary positions, not approximations</li>
                         <li data-i18n="home.p2">Historical time zones and daylight saving handled for you</li>
                         <li data-i18n="home.p3">A guided story map of your strongest places</li>
+                        <li data-i18n="home.p4">Fifty-two lines: thirteen bodies, four lines each</li>
+                        <li data-i18n="home.p5">Free, with no account</li>
                     </ul>
                 </div>
 
                 <form class="card" id="birthForm" novalidate autocomplete="off">
                     <h2 data-i18n="form.title">Your birth details</h2>
-                    <p class="hint" data-i18n="form.sub">Nothing is stored on our servers. The map is computed in your browser.</p>
+                    <p class="hint"><span data-i18n="form.sub">Nothing is stored on our servers. The map is computed in your browser.</span> <a href="/privacy.html" data-i18n="nav.privacy">Privacy</a></p>
 
                     <div class="field-row">
                         <div class="field">
@@ -147,6 +140,7 @@
                     <div class="tile"><span class="tag">MC</span><h3 data-i18n="angle.MC.t">Overhead</h3><p data-i18n="angle.MC.d">Where it stood highest in the sky. Colours what you are known for: career, reputation, direction.</p></div>
                     <div class="tile"><span class="tag">IC</span><h3 data-i18n="angle.IC.t">Underfoot</h3><p data-i18n="angle.IC.d">Where it was lowest, beneath your feet. Colours your private life: home, family, roots, rest.</p></div>
                 </div>
+                <p class="muted" style="margin-top:1.5rem;max-width:70ch" data-i18n="home.read.more" data-i18n-html>Go deeper: <a href="/lines/">what every line means</a>, planet by planet, and <a href="/where-should-i-live/">how to choose a place by goal</a>.</p>
             </div>
         </section>
 
@@ -155,35 +149,21 @@
                 <div>
                     <p class="eyebrow" data-i18n="home.story.eyebrow">Story maps</p>
                     <h2 data-i18n="home.story.h2">Not just lines. A guided tour.</h2>
-                    <p class="lede" data-i18n="home.story.lede">A map with fifty-two lines is hard to read. Story mode turns it into chapters: where you are seen, where you feel at home, where love finds you, where you build. Each chapter flies the map to the cities your lines actually pass.</p>
+                    <p class="lede" data-i18n="home.story.lede">A full map has fifty-two lines: thirteen bodies, four lines each. That is hard to read. Story mode turns it into chapters: where you are seen, where you feel at home, where love finds you, where you build. Each chapter flies the map to the cities your lines actually pass.</p>
                     <ul class="hero-points">
-                        <li data-i18n="home.story.b1">Ten chapters, one per planet, in plain language</li>
+                        <li data-i18n="home.story.b1">Ten chapters, one for each planet from the Sun to Pluto</li>
                         <li data-i18n="home.story.b2">Real distances from each line to nearby cities</li>
                         <li data-i18n="home.story.b3">A shortlist of your most emphasised places</li>
                         <li data-i18n="home.story.b4">Look up any town to see which lines are close</li>
                     </ul>
                 </div>
-                <div class="mock" aria-hidden="true">
-                    <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-                        <g stroke="rgba(233,222,196,0.09)" stroke-width="1" fill="none">
-                            <path d="M0 50H640M0 100H640M0 150H640M0 200H640M0 250H640M0 300H640M0 350H640"/>
-                            <path d="M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400"/>
-                        </g>
-                        <g fill="rgba(233,222,196,0.07)">
-                            <path d="M70 120q40-40 110-30t80 50q-10 50-60 60t-50 70q-40 20-60-30t-40-60q-10-30 20-60z"/>
-                            <path d="M330 90q60-30 140-10t110 60q10 50-50 60t-70 70q-50 30-80-20t-60-70q-20-50 10-90z"/>
-                        </g>
-                        <path d="M210 0V400" stroke="#f28cb1" stroke-width="2.5" opacity="0.35"/>
-                        <path d="M40 400C120 250 190 160 250 150S400 230 520 0" stroke="#f28cb1" stroke-width="3" fill="none" stroke-dasharray="9 7"/>
-                        <path d="M455 0V400" stroke="#f39c3d" stroke-width="2" opacity="0.3"/>
-                        <path d="M0 80C140 150 260 330 380 400" stroke="#f2c14e" stroke-width="2" fill="none" opacity="0.3"/>
-                        <path d="M640 60C520 160 470 300 420 400" stroke="#6c8cff" stroke-width="2" fill="none" opacity="0.3"/>
-                        <circle cx="262" cy="151" r="7" fill="#58d6c4" stroke="#0b1020" stroke-width="3"/>
-                        <circle cx="262" cy="151" r="15" fill="none" stroke="#58d6c4" opacity="0.5"/>
-                        <g fill="#ece6d8" opacity="0.6"><circle cx="150" cy="170" r="2.5"/><circle cx="380" cy="130" r="2.5"/><circle cx="470" cy="210" r="2.5"/><circle cx="330" cy="250" r="2.5"/><circle cx="110" cy="250" r="2.5"/></g>
-                    </svg>
-                    <div class="mock-card"><b data-i18n="home.mock.t">Where love finds you</b><span data-i18n="home.mock.d">Venus setting line · 84 km from Lisbon</span></div>
-                </div>
+                <figure class="shot">
+                    <picture>
+                        <source srcset="/images/sample-map.webp" type="image/webp">
+                        <img src="/images/sample-map.jpg" width="1200" height="720" loading="lazy" alt="Astrocartography map of a sample chart with the four Venus lines highlighted, beside a story panel listing Hong Kong and Bogotá as the nearest cities">
+                    </picture>
+                    <figcaption data-i18n="home.shot.cap">The Venus chapter of the sample chart. Its setting line passes 20 km from Hong Kong and its rising line 40 km from Bogotá.</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -216,11 +196,13 @@
             <div class="wrap">
                 <div class="section-head"><h2 data-i18n="home.faq.h2">Common questions</h2></div>
                 <div class="faq">
+                    <!--gen:faq-->
                     <details><summary data-i18n="faq.time.q">Do I need an exact birth time?</summary><p data-i18n="faq.time.a">Yes. The lines depend on the angle of the sky, and the sky turns one degree every four minutes. A time that is off by an hour moves every line by roughly 1,600 km at the equator. If you only know the hour, treat your map as approximate.</p></details>
                     <details><summary data-i18n="faq.good.q">Is a line good or bad?</summary><p data-i18n="faq.good.a">A line is an emphasis, not a verdict. Saturn can mean lonely years or the place you finally build something. The planet tells you the theme; what you do with it is yours.</p></details>
                     <details><summary data-i18n="faq.close.q">How close do I need to be to a line?</summary><p data-i18n="faq.close.a">Astrologers usually treat a line as strong within about 300 km and noticeable out to about 700 km. It is a gradient, not a border.</p></details>
                     <details><summary data-i18n="faq.sci.q">Is this scientific?</summary><p data-i18n="faq.sci.a">The astronomy is real: these are the true places where each planet was on the horizon or meridian when you were born. What that means for your life is astrology, a symbolic tradition without scientific support. Use it as a reflective lens, not as evidence.</p></details>
-                    <details><summary data-i18n="faq.priv.q">What happens to my birth data?</summary><p data-i18n="faq.priv.a">It stays in your browser and in the link you choose to share. Place search sends the name you type to a public geocoding service; nothing else leaves your device.</p></details>
+                    <details><summary data-i18n="faq.priv.q">What happens to my birth data?</summary><p data-i18n="faq.priv.a">It stays in your browser and in the link you choose to share. The place search sends the text you type to the Open-Meteo geocoding service so it can suggest places. Your birth date and time are never sent to our servers.</p></details>
+                    <!--/gen:faq-->
                 </div>
             </div>
         </section>
@@ -237,11 +219,15 @@
     <footer class="footer">
         <div class="wrap">
             <div class="footer-grid">
-                <div><a class="brand" href="/"><img src="/images/logo-small.png" alt="" width="36" height="36"><span>LocationalAstro</span></a><p data-i18n="footer.tag" style="margin-top:.6rem">A free locational astrology map, built as a hobby project.</p></div>
+                <div><a class="brand" href="/"><img src="/images/logo-96.png" alt="" width="36" height="36"><span>LocationalAstro</span></a><p data-i18n="footer.tag" style="margin-top:.6rem">A free locational astrology map, built as a hobby project.</p></div>
                 <nav aria-label="Footer">
                     <a href="/#create" data-i18n="nav.create">Create map</a>
                     <a href="/locational-astrology.html" data-i18n="nav.learn">Learn</a>
+                    <a href="/lines/" data-i18n="nav.lines">Line meanings</a>
+                    <a href="/where-should-i-live/" data-i18n="nav.guide">Where to live</a>
                     <a href="/blog/" data-i18n="nav.blog">Blog</a>
+                    <a href="/about.html" data-i18n="nav.about">About</a>
+                    <a href="/privacy.html" data-i18n="nav.privacy">Privacy</a>
                     <a href="https://twitter.com/locationalastro" rel="noopener">X / Twitter</a>
                     <a href="https://bsky.app/profile/locationalastro.bsky.social" rel="noopener">Bluesky</a>
                     <a href="https://borsky.duckdns.org/" rel="noopener">borsky</a>
@@ -252,11 +238,11 @@
         </div>
     </footer>
 
-    <script src="/vendor/astronomy.min.js"></script>
-    <script src="/vendor/tz-lookup.js"></script>
-    <script src="/js/i18n.js?v=3"></script>
-    <script src="/js/astro.js?v=3"></script>
-    <script src="/js/geo.js?v=4"></script>
-    <script src="/js/home.js?v=3"></script>
+    <script src="/vendor/astronomy.min.js?v=1"></script>
+    <script src="/vendor/tz-lookup.js?v=1"></script>
+    <script src="/js/i18n.js?v=5"></script>
+    <script src="/js/astro.js?v=5"></script>
+    <script src="/js/geo.js?v=5"></script>
+    <script src="/js/home.js?v=5"></script>
 </body>
 </html>

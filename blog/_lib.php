@@ -94,3 +94,58 @@ function la_not_found() {
     echo la_chrome('foot');
     exit;
 }
+
+// IndexNow (Bing and other participating search engines). The key is public by
+// design: it is also served at /<key>.txt to prove ownership of the site.
+define('LA_INDEXNOW_KEY', '8097ffe0f9eb3b6de42fe32cc32c70db');
+
+// Announces each post once, the first time it is seen live. A marker file per
+// post keeps it to a single request; if markers cannot be written, nothing is
+// sent. Called at the end of the sitemap and the blog index, which crawlers
+// and readers fetch regularly, so a scheduled post is announced on its day.
+function la_indexnow_new_posts() {
+    try {
+        if (!function_exists('curl_init')) {
+            return;
+        }
+        $dir = __DIR__ . '/_data/pinged';
+        if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
+            return;
+        }
+        if (!is_writable($dir)) {
+            return;
+        }
+        $urls = array();
+        foreach (la_live_posts() as $p) {
+            if (!isset($p['slug']) || !preg_match('/^[a-z0-9-]+$/', $p['slug'])) {
+                continue;
+            }
+            $mark = $dir . '/' . $p['slug'];
+            if (!is_file($mark) && @file_put_contents($mark, la_today()) !== false) {
+                $urls[] = 'https://locationalastro.com/blog/' . $p['slug'];
+            }
+        }
+        if (count($urls) === 0) {
+            return;
+        }
+        $urls[] = 'https://locationalastro.com/blog/';
+        $body = json_encode(array(
+            'host' => 'locationalastro.com',
+            'key' => LA_INDEXNOW_KEY,
+            'keyLocation' => 'https://locationalastro.com/' . LA_INDEXNOW_KEY . '.txt',
+            'urlList' => $urls,
+        ));
+        $ch = curl_init('https://api.indexnow.org/indexnow');
+        curl_setopt_array($ch, array(
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $body,
+            CURLOPT_HTTPHEADER => array('Content-Type: application/json; charset=utf-8'),
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 2,
+            CURLOPT_TIMEOUT => 3,
+        ));
+        @curl_exec($ch);
+    } catch (Throwable $e) {
+        // Announcing a post must never break the page that triggered it.
+    }
+}

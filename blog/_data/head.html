@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog: Locational Astrology Sign by Sign | LocationalAstro</title>
-    <meta name="description" content="Twelve essays on locational astrology, one for each zodiac sign: which lines to read first, what they are good for, and how to test them.">
+    <meta name="description" content="A twelve-part series on locational astrology, one zodiac sign each week: which lines to read first, what they are good for, and how to test them.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://locationalastro.com/blog/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Blog: Locational Astrology Sign by Sign | LocationalAstro">
-    <meta property="og:description" content="Twelve essays on locational astrology, one for each zodiac sign: which lines to read first, what they are good for, and how to test them.">
+    <meta property="og:description" content="A twelve-part series on locational astrology, one zodiac sign each week: which lines to read first, what they are good for, and how to test them.">
     <meta property="og:image" content="https://locationalastro.com/images/social-share.png">
     <meta property="og:url" content="https://locationalastro.com/blog/">
     <meta property="og:site_name" content="LocationalAstro">
@@ -22,22 +22,29 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#080c18">
     <link rel="alternate" type="application/rss+xml" title="LocationalAstro blog" href="/blog/feed.xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=3">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-652WT4X6XV"></script>
+    <link rel="preload" href="/vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/vendor/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=5">
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-652WT4X6XV', { page_referrer: document.referrer.split('?')[0] });
+      // Query strings can hold birth details or a preview key; keep them out of analytics.
+      gtag('config', 'G-652WT4X6XV', { page_location: location.origin + location.pathname, page_referrer: document.referrer.split('?')[0] });
+      // Load the analytics library after the page itself has finished loading.
+      window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-652WT4X6XV';
+        document.head.appendChild(s);
+      });
     </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://locationalastro.com/#org","name":"LocationalAstro","url":"https://locationalastro.com/","logo":{"@type":"ImageObject","url":"https://locationalastro.com/images/android-chrome-512x512.png","width":512,"height":512},"sameAs":["https://bsky.app/profile/locationalastro.bsky.social","https://twitter.com/locationalastro"]},{"@type":"Blog","name":"LocationalAstro blog","url":"https://locationalastro.com/blog/","inLanguage":"en","publisher":{"@id":"https://locationalastro.com/#org"}}]}</script>
 </head>
 <body>
     <header class="nav">
         <div class="wrap nav-inner">
-            <a class="brand" href="/"><img src="/images/logo-small.png" alt="" width="36" height="36"><span>LocationalAstro</span></a>
+            <a class="brand" href="/"><img src="/images/logo-96.png" alt="" width="36" height="36"><span>LocationalAstro</span></a>
             <nav class="nav-links" aria-label="Main">
                 <a href="/#create">Create map</a>
                 <a href="/locational-astrology.html">Learn</a>

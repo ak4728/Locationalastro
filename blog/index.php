@@ -32,7 +32,7 @@ function la_card($p, $preview, $scheduled) {
             <div class="wrap">
                 <p class="eyebrow">The blog</p>
                 <h1 style="max-width:16ch">Locational astrology, sign by sign</h1>
-                <p class="lede">Twelve essays, one for each sign of the zodiac. Not horoscopes: each takes a sign's ruling planet and asks what its lines on your map are actually good for, and how you would check.</p>
+                <p class="lede">A twelve-part series, one sign of the zodiac each Monday. Not horoscopes: each takes a sign's ruling planet and asks what its lines on your map are actually good for, and how you would check.</p>
             </div>
         </section>
 
@@ -78,4 +78,4 @@ function la_card($p, $preview, $scheduled) {
             </div>
         </section>
     </main>
-<?php echo la_chrome('foot'); ?>
+<?php echo la_chrome('foot'); la_indexnow_new_posts(); ?>

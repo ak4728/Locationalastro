@@ -2,18 +2,19 @@
 
     python tools/package.py
 
-Sources, tests and node_modules are left out. Run tools/build-blog.js first.
+Sources, tests and node_modules are left out. Run tools/build-pages.js,
+tools/build-lines.js and tools/build-blog.js first.
 """
 import os
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = [
-    '.htaccess', 'index.html', 'map.html', 'locational-astrology.html', 'sitemap.php',
+    '.htaccess', 'index.html', 'map.html', 'locational-astrology.html', 'about.html', 'privacy.html', 'sitemap.php',
     'robots.txt', 'llms.txt', 'site.webmanifest', 'browserconfig.xml', 'favicon.ico',
-    'googleb5d379ff84439f56.html',
+    'googleb5d379ff84439f56.html', '8097ffe0f9eb3b6de42fe32cc32c70db.txt',
 ]
-DIRS = ['css', 'js', 'vendor', 'blog', 'images']
+DIRS = ['css', 'js', 'vendor', 'blog', 'images', 'lines', 'where-should-i-live', 'tr']
 
 os.chdir(ROOT)
 count = 0

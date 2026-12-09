@@ -1,18 +1,22 @@
 # LocationalAstro
 
-> A free web tool that draws a personal astrocartography (locational astrology) map from a birth date, time and place, and walks the user through it as a guided "story map". Available in English and Turkish.
+> A free web tool that draws a personal astrocartography (locational astrology) map from a birth date, time and place, and walks the user through it as a guided "story map". The home page and the guide are also published in Turkish under `/tr/`; other pages are in English.
 
 ## Pages
 
 - [Create a map](https://locationalastro.com/): birth details form. The map is computed in the browser; birth data is not stored on the server.
 - [Map](https://locationalastro.com/map.html): the interactive map. Takes `date`, `time`, `place`, `lat`, `lon` (and optional `utc` offset in minutes, `focus` planet, `lang`) as query parameters.
-- [Learn](https://locationalastro.com/locational-astrology.html): plain-language guide to the four line types (rising/AC, setting/DC, overhead/MC, underfoot/IC), planet themes and method.
-- [Blog](https://locationalastro.com/blog/): twelve essays, one per zodiac sign, each on how that sign might read its ruling planet's lines.
+- [Learn](https://locationalastro.com/locational-astrology.html): plain-language guide to the four line types (rising/AC, setting/DC, overhead/MC, underfoot/IC), a short reading for each of the 52 lines (anchors `#sun`, `#moon`, ... `#lilith`), and the method.
+- [Blog](https://locationalastro.com/blog/): a twelve-part series, one zodiac sign each Monday from 2026-12-07 to 2027-02-22, each on how that sign might read its ruling planet's lines.
+- [Line meanings](https://locationalastro.com/lines/): one page per body (`/lines/sun/` ... `/lines/lilith/`), one per line type (`/lines/rising/`, `/lines/setting/`, `/lines/overhead/`, `/lines/underfoot/`), and two comparisons (`/lines/mc-vs-ic/`, `/lines/rising-vs-setting/`).
+- [Where should I live?](https://locationalastro.com/where-should-i-live/): relocation astrology by goal, mapping career, love, home, study, rest and other aims to the lines traditionally read for them.
+- [About](https://locationalastro.com/about.html): what the site is, calculation method, sources and credits.
+- [Privacy](https://locationalastro.com/privacy.html): birth details are processed in the browser; which outside services are called.
 
 ## What the map shows
 
-- Four lines for each of 13 bodies: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, mean North Node, Chiron, mean Lilith.
-- Story mode: one chapter per planet, listing the nearest reference city to each line with its distance in kilometres, and a shortlist of cities near several lines.
+- 52 lines: four for each of 13 bodies: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, mean North Node, Chiron, mean Lilith.
+- Story mode: ten chapters, one per planet from the Sun to Pluto, listing the nearest reference city to each line with its distance in kilometres, and a shortlist of cities near several lines.
 - Places: look up any town to list the lines within 700 km.
 
 ## Method

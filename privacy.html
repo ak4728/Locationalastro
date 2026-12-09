@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy | LocationalAstro</title>
+    <meta name="description" content="How LocationalAstro handles birth details: the map is calculated in your browser, with no account and no database, and which outside services are used.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://locationalastro.com/privacy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Privacy | LocationalAstro">
+    <meta property="og:description" content="How LocationalAstro handles birth details: the map is calculated in your browser, with no account and no database, and which outside services are used.">
+    <meta property="og:image" content="https://locationalastro.com/images/social-share.png">
+    <meta property="og:url" content="https://locationalastro.com/privacy.html">
+    <meta property="og:site_name" content="LocationalAstro">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@locationalastro">
+    <meta name="twitter:image" content="https://locationalastro.com/images/social-share.png">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#080c18">
+    <link rel="alternate" type="application/rss+xml" title="LocationalAstro blog" href="/blog/feed.xml">
+
+    <link rel="preload" href="/vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/vendor/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=5">
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-652WT4X6XV', { page_location: location.origin + location.pathname, page_referrer: document.referrer.split('?')[0] });
+      // Load the analytics library after the page itself has finished loading.
+      window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-652WT4X6XV';
+        document.head.appendChild(s);
+      });
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://locationalastro.com/#org", "name": "LocationalAstro", "url": "https://locationalastro.com/", "logo": {"@type": "ImageObject", "url": "https://locationalastro.com/images/android-chrome-512x512.png", "width": 512, "height": 512}, "sameAs": ["https://bsky.app/profile/locationalastro.bsky.social", "https://twitter.com/locationalastro"]}, {"@type": "WebPage", "name": "Privacy", "url": "https://locationalastro.com/privacy.html", "description": "How LocationalAstro handles birth details: the map is calculated in your browser, with no account and no database, and which outside services are used.", "inLanguage": "en", "dateModified": "2026-12-08", "publisher": {"@id": "https://locationalastro.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LocationalAstro", "item": "https://locationalastro.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://locationalastro.com/privacy.html"}]}]}
+    </script>
+</head>
+<body>
+    <header class="nav">
+        <div class="wrap nav-inner">
+            <a class="brand" href="/"><img src="/images/logo-96.png" alt="" width="36" height="36"><span>LocationalAstro</span></a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="/#create">Create map</a>
+                <a href="/locational-astrology.html">Learn</a>
+                <a href="/blog/">Blog</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <article>
+            <header class="sky article-head">
+                <div class="wrap" style="width:min(70ch, 100% - 2.5rem)">
+                    <h1>Privacy</h1>
+                    <p class="lede">What happens to the details you enter, and which outside services the site talks to.</p>
+                </div>
+            </header>
+            <div class="prose">
+                <p class="updated">Last updated December 8, 2026</p>
+
+                <h2>The short version</h2>
+                <ul>
+                    <li>Your map is calculated in your own browser. There is no account and no database of birth details.</li>
+                    <li>The place search and the map background come from outside services, which receive what you type or which part of the map you look at.</li>
+                    <li>The site uses Google Analytics to count visits. Birth details are kept out of it.</li>
+                </ul>
+
+                <h2>Your birth details</h2>
+                <p>The date, time and place you enter are used by code running in your browser to draw the map. They are not sent to a LocationalAstro database, because there is none.</p>
+                <p>Two things are worth knowing:</p>
+                <ul>
+                    <li><strong>They are in the map&rsquo;s address.</strong> The map page keeps your details in its link so that you can bookmark or share it. Anyone you send the link to can read them. Like any page request, that address also appears in the web server&rsquo;s standard access log, kept by the hosting provider. Nothing is built from those logs.</li>
+                    <li><strong>They are remembered on your device.</strong> Your last entry is saved in your browser&rsquo;s local storage so the form is filled in next time, along with your language choice. Clearing site data for locationalastro.com in your browser removes both.</li>
+                </ul>
+
+                <h2>Outside services</h2>
+                <table>
+                    <thead><tr><th>Service</th><th>When</th><th>What it receives</th></tr></thead>
+                    <tbody>
+                        <tr><td><a href="https://open-meteo.com/en/docs/geocoding-api" rel="noopener">Open-Meteo geocoding</a></td><td>When you type in a place box</td><td>The text you typed and your IP address</td></tr>
+                        <tr><td><a href="https://photon.komoot.io/" rel="noopener">Photon</a> (by Komoot)</td><td>Only if Open-Meteo does not answer</td><td>The same</td></tr>
+                        <tr><td><a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> tile servers</td><td>When a map is on screen</td><td>Your IP address and which map tiles you view</td></tr>
+                        <tr><td>Google Analytics</td><td>On every page</td><td>See below</td></tr>
+                    </tbody>
+                </table>
+                <p>None of these services receives your birth date or time. Fonts and code libraries are served from this site, not from a third party.</p>
+
+                <h2>Analytics</h2>
+                <p>The site uses Google Analytics 4 to see how many people visit and which pages they read. Google receives the page you are on, your approximate location derived from your IP address, and details of your browser and device, and it sets cookies to tell visits apart.</p>
+                <p>Page addresses are sent to Google without the part after the question mark, so the birth details in a map link are not included. A content blocker or Google&rsquo;s own <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out add-on</a> stops this collection, and the site works the same without it.</p>
+
+                <h2>What the site does not do</h2>
+                <p>It has no accounts, no advertising and no newsletter, and it does not sell or share data about visitors.</p>
+
+                <h2>Questions</h2>
+                <p>You can reach the project on <a href="https://bsky.app/profile/locationalastro.bsky.social" rel="noopener">Bluesky</a> or <a href="https://twitter.com/locationalastro" rel="noopener">X</a>. More about the project is on the <a href="/about.html">about page</a>.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div><a class="brand" href="/"><img src="/images/logo-96.png" alt="" width="36" height="36"><span>LocationalAstro</span></a><p style="margin-top:.6rem">A free locational astrology map, built as a hobby project.</p></div>
+                <nav aria-label="Footer">
+                    <a href="/#create">Create map</a>
+                    <a href="/locational-astrology.html">Learn</a>
+                    <a href="/lines/">Line meanings</a>
+                    <a href="/where-should-i-live/">Where to live</a>
+                    <a href="/blog/">Blog</a>
+                    <a href="/about.html">About</a>
+                    <a href="/privacy.html" aria-current="page">Privacy</a>
+                    <a href="https://twitter.com/locationalastro" rel="noopener">X / Twitter</a>
+                    <a href="https://bsky.app/profile/locationalastro.bsky.social" rel="noopener">Bluesky</a>
+                </nav>
+            </div>
+            <p class="fine">Astrology is a reflective tradition, not a science. Use your map as a prompt for thinking about places, alongside the practical things: work, people, climate and cost.</p>
+            <p class="fine">&copy; 2026 LocationalAstro</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -67,7 +67,7 @@
         if (I18N.lang() !== 'en') q.set('lang', I18N.lang());
         var focus = new URLSearchParams(location.search).get('focus');
         if (focus) q.set('focus', focus);
-        location.href = 'map.html?' + q.toString();
+        location.href = '/map.html?' + q.toString();
     }
 
     function fill(data) {
@@ -85,7 +85,7 @@
     function loadPosts() {
         var box = $('latestPosts');
         if (!box) return;
-        fetch('blog/latest.php').then(function (r) { return r.ok ? r.json() : []; }).then(function (posts) {
+        fetch('/blog/latest.php').then(function (r) { return r.ok ? r.json() : []; }).then(function (posts) {
             if (!posts || !posts.length) return;
             box.innerHTML = posts.slice(0, 3).map(function (p) {
                 return '<a class="post-card" href="' + I18N.esc(p.url) + '">' +
@@ -115,7 +115,7 @@
         // Old shared links pointed at the home page with the data in the query string.
         var q = new URLSearchParams(location.search);
         if (q.get('date') && q.get('lat') && q.get('lon')) {
-            location.replace('map.html' + location.search);
+            location.replace('/map.html' + location.search);
             return;
         }
         var saved = null;

@@ -4,17 +4,21 @@
 
     var STR = {
         en: {
-            'nav.create': 'Create map', 'nav.learn': 'Learn', 'nav.blog': 'Blog',
+            'nav.create': 'Create map', 'nav.learn': 'Learn', 'nav.blog': 'Blog', 'nav.about': 'About', 'nav.privacy': 'Privacy', 'nav.lines': 'Line meanings', 'nav.guide': 'Where to live',
             'footer.tag': 'A free locational astrology map, built as a hobby project.',
             'footer.fine': 'Astrology is a reflective tradition, not a science. Use your map as a prompt for thinking about places, alongside the practical things: work, people, climate and cost. Planet positions use the Astronomy Engine library; Chiron is integrated from NASA JPL Horizons data.',
 
             /* home */
-            'home.eyebrow': 'Astrocartography, calculated carefully',
+            'home.eyebrow': 'Free astrocartography calculator',
             'home.h1': 'Find the places that <em>fit your chart</em>',
             'home.lede': 'Enter when and where you were born. We draw the lines where each planet was rising, setting, overhead or underfoot at that moment, then walk you through them as a story.',
             'home.p1': 'Real planetary positions, not approximations',
             'home.p2': 'Historical time zones and daylight saving handled for you',
             'home.p3': 'A guided story map of your strongest places',
+            'home.p4': 'Fifty-two lines: thirteen bodies, four lines each',
+            'home.p5': 'Free, with no account',
+            'home.read.more': 'Go deeper: <a href="/lines/">what every line means</a>, planet by planet, and <a href="/where-should-i-live/">how to choose a place by goal</a>.',
+            'home.shot.cap': 'The Venus chapter of the sample chart. Its setting line passes 20 km from Hong Kong and its rising line 40 km from Bogotá.',
             'form.title': 'Your birth details',
             'form.sub': 'Nothing is stored on our servers. The map is computed in your browser.',
             'form.date': 'Birth date', 'form.time': 'Birth time (local clock time)',
@@ -39,8 +43,8 @@
             'angle.IC.t': 'Underfoot', 'angle.IC.d': 'Where it was lowest, beneath your feet. Colours your private life: home, family, roots, rest.',
             'home.story.eyebrow': 'Story maps',
             'home.story.h2': 'Not just lines. A guided tour.',
-            'home.story.lede': 'A map with fifty-two lines is hard to read. Story mode turns it into chapters: where you are seen, where you feel at home, where love finds you, where you build. Each chapter flies the map to the cities your lines actually pass.',
-            'home.story.b1': 'Ten chapters, one per planet, in plain language',
+            'home.story.lede': 'A full map has fifty-two lines: thirteen bodies, four lines each. That is hard to read. Story mode turns it into chapters: where you are seen, where you feel at home, where love finds you, where you build. Each chapter flies the map to the cities your lines actually pass.',
+            'home.story.b1': 'Ten chapters, one for each planet from the Sun to Pluto',
             'home.story.b2': 'Real distances from each line to nearby cities',
             'home.story.b3': 'A shortlist of your most emphasised places',
             'home.story.b4': 'Look up any town to see which lines are close',
@@ -57,16 +61,17 @@
             'faq.close.q': 'How close do I need to be to a line?', 'faq.close.a': 'Astrologers usually treat a line as strong within about 300 km and noticeable out to about 700 km. It is a gradient, not a border.',
             'faq.travel.q': 'Does it work for short trips?', 'faq.travel.a': 'Many people use their map for travel planning and say a week is enough to notice a theme. Think of a trip as a sample, not a commitment.',
             'faq.sci.q': 'Is this scientific?', 'faq.sci.a': 'The astronomy is real: these are the true places where each planet was on the horizon or meridian when you were born. What that means for your life is astrology, a symbolic tradition without scientific support. Use it as a reflective lens, not as evidence.',
-            'faq.priv.q': 'What happens to my birth data?', 'faq.priv.a': 'It stays in your browser and in the link you choose to share. Place search sends the name you type to a public geocoding service; nothing else leaves your device.',
+            'faq.priv.q': 'What happens to my birth data?', 'faq.priv.a': 'It stays in your browser and in the link you choose to share. The place search sends the text you type to the Open-Meteo geocoding service so it can suggest places. Your birth date and time are never sent to our servers.',
             'cta.h2': 'Ready to see your map?', 'cta.lede': 'It takes about twenty seconds and one birth certificate.',
 
             /* learn */
             'learn.eyebrow': 'Learn', 'learn.h1': 'Locational astrology, explained plainly',
             'learn.lede': 'Your birth chart is a snapshot of the sky from one spot on Earth. Locational astrology asks a simple follow-up: what did that same moment look like from everywhere else?',
-            'learn.what.h2': 'What it is',
+            'learn.what.h2': 'What is locational astrology?',
+            'learn.what.p0': 'Locational astrology, also called astrocartography, maps where each planet was rising, setting, overhead or underfoot at the moment you were born, and draws those four positions as lines across a world map. Astrologers say that time spent near a line brings that planet’s themes forward. That is a symbolic claim, not a scientifically supported one.',
             'learn.what.p1': 'At the instant you were born, each planet was rising somewhere, setting somewhere else, directly overhead along one meridian and directly underfoot along the opposite one. Join up those places and you get four lines per planet wrapping the globe. That drawing is an astrocartography map, a technique popularised by the American astrologer Jim Lewis in the 1970s.',
             'learn.what.p2': 'The astrological claim is that a planet’s themes come forward when you spend time near one of its lines. It does not replace your natal chart; it shows where parts of it get louder.',
-            'learn.lines.h2': 'What the four lines mean',
+            'learn.lines.h2': 'What do the rising, setting, overhead and underfoot lines mean?',
             'learn.lines.note': 'The overhead and underfoot lines run straight north to south. The rising and setting lines curve, because the horizon tilts with latitude, and they meet the straight lines near the poles.',
             'learn.use.h2': 'How to use your map',
             'learn.s1.t': 'Start with one question', 'learn.s1.d': 'Career, love, home, rest, a fresh start. One at a time. A map answers a narrow question far better than a broad one.',
@@ -88,10 +93,19 @@
             'theme.North Node': 'direction, growth edge, what is unfamiliar',
             'theme.Chiron': 'old wounds, healing, teaching',
             'theme.Lilith': 'independence, refusal, what is untamed',
-            'learn.method.h2': 'How this site calculates',
+            'learn.method.h2': 'How does LocationalAstro calculate the lines?',
             'learn.method.p1': 'Lines are drawn “in mundo”: where the body itself was on the horizon or meridian, the standard astrocartography method. Positions are geocentric and referred to the true equator of your birth date. The Moon’s node and Lilith are the mean points.',
             'learn.method.p2': 'Your clock time is converted to universal time using the historical time zone rules for your birthplace, including daylight saving. If you know your records differ (wartime double summer time, for instance), you can set the offset by hand.',
+            'learn.method.src': 'Sources: <a href="https://github.com/cosinekitty/astronomy" rel="noopener">Astronomy Engine</a> for the positions of the Sun, Moon and planets; <a href="https://ssd.jpl.nasa.gov/horizons/" rel="noopener">NASA JPL Horizons</a> for Chiron’s orbit; the <a href="https://www.iana.org/time-zones" rel="noopener">IANA time zone database</a> for historical clock rules. Background reading: <a href="https://en.wikipedia.org/wiki/Astrocartography" rel="noopener">Astrocartography on Wikipedia</a>.',
+            'learn.all.h2': 'What does each planet’s line mean?',
+            'learn.all.lede': 'The map draws thirteen bodies: the Sun, the Moon, the eight planets from Mercury to Pluto, the Moon’s North Node, Chiron and Lilith. Each has four lines, which makes fifty-two. These are the short readings the map shows when you tap a line.',
+            'learn.all.cta': 'See these lines on my own map',
+            'learn.all.more': 'Full guide',
             'learn.faq.h2': 'Frequently asked questions',
+            'faq.reloc.q': 'Is astrocartography the same as a relocation chart?', 'faq.reloc.a': 'No. A relocation chart redraws your whole birth chart for one new place, with new houses and angles. An astrocartography map shows one thing for every place at once: where each planet was on an angle. Many people use the map to shortlist places and a relocation chart to study one of them.',
+            'faq.acc.q': 'How accurate are the lines?', 'faq.acc.a': 'The astronomy is precise: planet positions are good to about one arcminute, which is a couple of kilometres on the ground. Your birth time matters far more. Four minutes of clock error moves every line by one degree of longitude, about 110 km at the equator.',
+            'faq.best.q': 'Which line is best for love, career or home?', 'faq.best.a': 'There is no single best line, but tradition gives starting points: Venus and the Moon for relationships, the Sun, Jupiter and Saturn for work, the Moon for home. Then match the line type to the part of life: setting for partners, overhead for career, underfoot for home.',
+            'faq.none.q': 'What if no line passes near where I live?', 'faq.none.a': 'Then no single planet is emphasised there. Astrologers read that as neutral ground, not as a bad sign. Use the Places tab on your map to check any town.',
 
             /* map page */
             'map.none.h': 'No birth details yet', 'map.none.p': 'Create a map from the home page and it will appear here.', 'map.none.btn': 'Create my map',
@@ -205,16 +219,20 @@
         },
 
         tr: {
-            'nav.create': 'Harita oluştur', 'nav.learn': 'Öğren', 'nav.blog': 'Blog',
+            'nav.create': 'Harita oluştur', 'nav.learn': 'Öğren', 'nav.blog': 'Blog', 'nav.about': 'Hakkında', 'nav.privacy': 'Gizlilik', 'nav.lines': 'Çizgi anlamları', 'nav.guide': 'Nerede yaşamalı',
             'footer.tag': 'Hobi olarak geliştirilen ücretsiz bir konumsal astroloji haritası.',
             'footer.fine': 'Astroloji bir bilim değil, düşünmeye yardımcı bir gelenektir. Haritanızı yerler hakkında düşünmek için bir ipucu olarak kullanın; iş, insanlar, iklim ve maliyet gibi somut konuları da hesaba katın. Gezegen konumları Astronomy Engine kütüphanesiyle, Chiron ise NASA JPL Horizons verileriyle hesaplanır.',
 
-            'home.eyebrow': 'Özenle hesaplanmış astrokartografi',
+            'home.eyebrow': 'Ücretsiz astrokartografi hesaplayıcı',
             'home.h1': '<em>Haritanıza uyan</em> yerleri bulun',
             'home.lede': 'Ne zaman ve nerede doğduğunuzu girin. O anda her gezegenin doğduğu, battığı, tepede ve ayak altında olduğu çizgileri çizelim, sonra bunları size bir hikâye gibi anlatalım.',
             'home.p1': 'Yaklaşık değil, gerçek gezegen konumları',
             'home.p2': 'Tarihsel saat dilimleri ve yaz saati sizin yerinize hesaplanır',
             'home.p3': 'En güçlü yerleriniz için rehberli bir hikâye haritası',
+            'home.p4': 'Elli iki çizgi: on üç gök cismi, her biri için dört çizgi',
+            'home.p5': 'Ücretsiz, hesap gerektirmez',
+            'home.read.more': 'Daha fazlası (İngilizce): <a href="/lines/">her çizginin anlamı</a>, gezegen gezegen, ve <a href="/where-should-i-live/">hedefe göre yer seçme rehberi</a>.',
+            'home.shot.cap': 'Örnek haritanın Venüs bölümü. Batan çizgisi Hong Kong’a 20 km, yükselen çizgisi Bogotá’ya 40 km uzaklıktan geçer.',
             'form.title': 'Doğum bilgileriniz',
             'form.sub': 'Sunucularımızda hiçbir şey saklanmaz. Harita tarayıcınızda hesaplanır.',
             'form.date': 'Doğum tarihi', 'form.time': 'Doğum saati (yerel saat)',
@@ -239,8 +257,8 @@
             'angle.IC.t': 'Ayak altında', 'angle.IC.d': 'Gezegenin en altta, ayaklarınızın altında olduğu yer. Özel hayatınızı etkiler: ev, aile, kökler, dinlenme.',
             'home.story.eyebrow': 'Hikâye haritaları',
             'home.story.h2': 'Sadece çizgiler değil. Rehberli bir tur.',
-            'home.story.lede': 'Elli iki çizgili bir haritayı okumak zordur. Hikâye modu onu bölümlere ayırır: nerede görünür olursunuz, nerede evinizde hissedersiniz, aşk sizi nerede bulur, nerede bir şeyler inşa edersiniz. Her bölüm haritayı çizgilerinizin gerçekten geçtiği şehirlere götürür.',
-            'home.story.b1': 'Her gezegen için bir bölüm, sade bir dille',
+            'home.story.lede': 'Tam bir haritada elli iki çizgi vardır: on üç gök cismi, her biri için dört çizgi. Bunu okumak zordur. Hikâye modu onu bölümlere ayırır: nerede görünür olursunuz, nerede evinizde hissedersiniz, aşk sizi nerede bulur, nerede bir şeyler inşa edersiniz. Her bölüm haritayı çizgilerinizin gerçekten geçtiği şehirlere götürür.',
+            'home.story.b1': 'Güneş’ten Plüton’a her gezegen için bir bölüm, toplam on bölüm',
             'home.story.b2': 'Her çizginin yakın şehirlere gerçek uzaklığı',
             'home.story.b3': 'En çok vurgulanan yerlerinizin kısa listesi',
             'home.story.b4': 'İstediğiniz yeri arayın, hangi çizgilerin yakın olduğunu görün',
@@ -257,15 +275,16 @@
             'faq.close.q': 'Bir çizgiye ne kadar yakın olmalıyım?', 'faq.close.a': 'Astrologlar genellikle bir çizgiyi yaklaşık 300 km içinde güçlü, 700 km’ye kadar hissedilir sayar. Bu bir sınır değil, kademeli bir geçiştir.',
             'faq.travel.q': 'Kısa seyahatlerde işe yarar mı?', 'faq.travel.a': 'Birçok kişi haritasını seyahat planlarken kullanır ve bir haftanın bir temayı fark etmek için yettiğini söyler. Seyahati bir taahhüt değil, bir deneme olarak düşünün.',
             'faq.sci.q': 'Bu bilimsel mi?', 'faq.sci.a': 'Astronomi kısmı gerçektir: bunlar, siz doğduğunuzda her gezegenin ufukta veya meridyende olduğu gerçek yerlerdir. Bunun hayatınız için ne anlama geldiği ise astrolojidir; bilimsel desteği olmayan sembolik bir gelenektir. Kanıt olarak değil, düşünme aracı olarak kullanın.',
-            'faq.priv.q': 'Doğum bilgilerime ne oluyor?', 'faq.priv.a': 'Tarayıcınızda ve paylaşmayı seçtiğiniz bağlantıda kalır. Yer araması, yazdığınız adı herkese açık bir coğrafi kodlama servisine gönderir; cihazınızdan başka hiçbir şey çıkmaz.',
+            'faq.priv.q': 'Doğum bilgilerime ne oluyor?', 'faq.priv.a': 'Tarayıcınızda ve paylaşmayı seçtiğiniz bağlantıda kalır. Yer araması, öneri sunabilmek için yazdığınız metni Open-Meteo coğrafi kodlama servisine gönderir. Doğum tarihiniz ve saatiniz sunucularımıza hiçbir zaman gönderilmez.',
             'cta.h2': 'Haritanızı görmeye hazır mısınız?', 'cta.lede': 'Yaklaşık yirmi saniye ve bir doğum belgesi yeter.',
 
             'learn.eyebrow': 'Öğren', 'learn.h1': 'Konumsal astroloji, sade bir anlatımla',
             'learn.lede': 'Doğum haritanız, gökyüzünün Dünya’daki tek bir noktadan çekilmiş bir fotoğrafıdır. Konumsal astroloji basit bir soru daha sorar: aynı an, başka her yerden nasıl görünüyordu?',
-            'learn.what.h2': 'Nedir',
+            'learn.what.h2': 'Konumsal astroloji nedir?',
+            'learn.what.p0': 'Astrokartografi olarak da bilinen konumsal astroloji, doğduğunuz anda her gezegenin nerede doğduğunu, battığını, tepede ve ayak altında olduğunu bulur ve bu dört konumu dünya haritası üzerinde çizgiler olarak çizer. Astrologlara göre bir çizginin yakınında geçirilen zaman o gezegenin temalarını öne çıkarır. Bu sembolik bir iddiadır; bilimsel olarak desteklenmez.',
             'learn.what.p1': 'Doğduğunuz anda her gezegen bir yerde doğuyor, başka bir yerde batıyor, bir meridyen boyunca tam tepede ve karşısındaki meridyen boyunca tam ayak altında bulunuyordu. Bu yerleri birleştirdiğinizde her gezegen için dünyayı saran dört çizgi elde edersiniz. Bu çizim, 1970’lerde Amerikalı astrolog Jim Lewis’in yaygınlaştırdığı astrokartografi haritasıdır.',
             'learn.what.p2': 'Astrolojik iddia şudur: bir gezegenin çizgilerinden birine yakın zaman geçirdiğinizde o gezegenin temaları öne çıkar. Doğum haritanızın yerini almaz; onun hangi kısımlarının nerede daha yüksek sesle konuştuğunu gösterir.',
-            'learn.lines.h2': 'Dört çizgi ne anlama gelir',
+            'learn.lines.h2': 'Yükselen, batan, tepede ve ayak altında çizgileri ne anlama gelir?',
             'learn.lines.note': 'Tepede ve ayak altında çizgileri kuzeyden güneye düz iner. Yükselen ve batan çizgileri eğridir, çünkü ufuk enlemle birlikte eğilir; kutuplara yakın yerlerde düz çizgilerle birleşirler.',
             'learn.use.h2': 'Haritanızı nasıl kullanırsınız',
             'learn.s1.t': 'Tek bir soruyla başlayın', 'learn.s1.d': 'Kariyer, aşk, ev, dinlenme, yeni bir başlangıç. Her seferinde biri. Harita dar bir soruya geniş bir sorudan çok daha iyi cevap verir.',
@@ -287,10 +306,19 @@
             'theme.North Node': 'yön, gelişim alanı, alışılmadık olan',
             'theme.Chiron': 'eski yaralar, iyileşme, öğretmek',
             'theme.Lilith': 'bağımsızlık, reddediş, evcilleşmemiş olan',
-            'learn.method.h2': 'Bu site nasıl hesaplar',
+            'learn.method.h2': 'LocationalAstro çizgileri nasıl hesaplar?',
             'learn.method.p1': 'Çizgiler “in mundo” yöntemiyle çizilir: gök cisminin kendisinin ufukta veya meridyende olduğu yerler; standart astrokartografi yöntemi budur. Konumlar yer merkezlidir ve doğum tarihinizin gerçek ekvatoruna göredir. Ay düğümü ve Lilith ortalama noktalardır.',
             'learn.method.p2': 'Saatiniz, doğum yerinizin yaz saati dahil tarihsel saat dilimi kurallarıyla evrensel saate çevrilir. Kayıtlarınızın farklı olduğunu biliyorsanız farkı elle girebilirsiniz.',
+            'learn.method.src': 'Kaynaklar: Güneş, Ay ve gezegen konumları için <a href="https://github.com/cosinekitty/astronomy" rel="noopener">Astronomy Engine</a>; Chiron’un yörüngesi için <a href="https://ssd.jpl.nasa.gov/horizons/" rel="noopener">NASA JPL Horizons</a>; tarihsel saat kuralları için <a href="https://www.iana.org/time-zones" rel="noopener">IANA saat dilimi veritabanı</a>. Arka plan için: <a href="https://en.wikipedia.org/wiki/Astrocartography" rel="noopener">Vikipedi’de astrokartografi (İngilizce)</a>.',
+            'learn.all.h2': 'Her gezegenin çizgisi ne anlama gelir?',
+            'learn.all.lede': 'Harita on üç gök cismi çizer: Güneş, Ay, Merkür’den Plüton’a sekiz gezegen, Ay’ın Kuzey Düğümü, Chiron ve Lilith. Her birinin dört çizgisi vardır; toplam elli iki eder. Aşağıdakiler, haritada bir çizgiye dokunduğunuzda gördüğünüz kısa yorumlardır.',
+            'learn.all.cta': 'Bu çizgileri kendi haritamda göster',
+            'learn.all.more': 'Ayrıntılı rehber (İngilizce)',
             'learn.faq.h2': 'Sık sorulan sorular',
+            'faq.reloc.q': 'Astrokartografi ile relokasyon (yer değiştirme) haritası aynı şey mi?', 'faq.reloc.a': 'Hayır. Relokasyon haritası, doğum haritanızın tamamını tek bir yeni yer için, yeni evler ve açılarla yeniden çizer. Astrokartografi haritası ise tek bir şeyi bütün yerler için aynı anda gösterir: her gezegenin bir açının üzerinde olduğu yerleri. Çoğu kişi haritayı yerleri elemek, relokasyon haritasını da bunlardan birini incelemek için kullanır.',
+            'faq.acc.q': 'Çizgiler ne kadar doğru?', 'faq.acc.a': 'Astronomi kısmı hassastır: gezegen konumları yaklaşık bir yay dakikası doğruluktadır; bu da yerde birkaç kilometre eder. Doğum saatiniz çok daha belirleyicidir. Dört dakikalık bir saat hatası her çizgiyi bir derece boylam, yani ekvatorda yaklaşık 110 km kaydırır.',
+            'faq.best.q': 'Aşk, kariyer veya ev için en iyi çizgi hangisi?', 'faq.best.a': 'Tek bir en iyi çizgi yoktur ama gelenek başlangıç noktaları verir: ilişkiler için Venüs ve Ay, iş için Güneş, Jüpiter ve Satürn, ev için Ay. Sonra çizgi türünü hayatın ilgili alanıyla eşleştirin: partnerler için batan, kariyer için tepede, ev için ayak altında.',
+            'faq.none.q': 'Yaşadığım yerin yakınından hiçbir çizgi geçmiyorsa?', 'faq.none.a': 'O zaman orada tek bir gezegen öne çıkmıyor demektir. Astrologlar bunu kötü bir işaret değil, nötr bir zemin olarak yorumlar. Herhangi bir yeri kontrol etmek için haritanızdaki Yerler sekmesini kullanın.',
 
             'map.none.h': 'Henüz doğum bilgisi yok', 'map.none.p': 'Ana sayfadan bir harita oluşturun, burada görünecek.', 'map.none.btn': 'Haritamı oluştur',
             'map.tab.story': 'Hikâye', 'map.tab.lines': 'Çizgiler', 'map.tab.places': 'Yerler',
@@ -450,9 +478,23 @@
         var fromUrl = null, saved = null;
         try { fromUrl = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ignore */ }
         try { saved = localStorage.getItem('preferred_language'); } catch (e) { /* ignore */ }
-        setLang(STR[fromUrl] ? fromUrl : (STR[saved] ? saved : 'en'), true);
+        // Pages under /tr/ are the Turkish editions and are always Turkish.
+        var onTr = /^\/tr\//.test(location.pathname);
+        setLang(onTr ? 'tr' : (STR[fromUrl] ? fromUrl : (STR[saved] ? saved : 'en')), true);
+        // A page that exists in both languages names its counterpart in
+        // <html data-lang-alt>; the button then goes there instead of
+        // translating in place, so each language keeps its own address.
+        var alt = document.documentElement.getAttribute('data-lang-alt');
         var btn = document.getElementById('langBtn');
-        if (btn) btn.addEventListener('click', function () { setLang(lang === 'en' ? 'tr' : 'en'); });
+        if (btn) btn.addEventListener('click', function () {
+            var next = lang === 'en' ? 'tr' : 'en';
+            if (alt && onTr !== (next === 'tr')) {
+                try { localStorage.setItem('preferred_language', next); } catch (e) { /* private mode */ }
+                location.href = alt + location.hash;
+                return;
+            }
+            setLang(next);
+        });
     }
 
     root.I18N = {

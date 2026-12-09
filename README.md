@@ -19,6 +19,7 @@ Enter a birth date, time and place. The site draws where each planet was rising 
 | `vendor/` | Leaflet, Astronomy Engine, tz-lookup (copied from `node_modules`) |
 | `content/blog/` | Blog sources: `posts.json` and one HTML fragment per post |
 | `tools/build-blog.js` | Builds `blog/_data/` from `content/blog/` |
+| `tools/build-pages.js` | Regenerates the FAQ blocks, structured data and per-planet section of `index.html` and `locational-astrology.html` from `js/i18n.js` |
 | `blog/*.php`, `sitemap.php` | Serve posts, index, feed and sitemap according to publish dates |
 | `tests/engine_test.js` | Engine tests |
 
@@ -35,6 +36,8 @@ Enter a birth date, time and place. The site draws where each planet was rising 
 ```bash
 npm install
 node tests/engine_test.js      # engine checks
+node tools/build-pages.js      # after editing FAQ or line texts in js/i18n.js
+node tools/build-lines.js      # rebuild /lines/ and /where-should-i-live/ after editing content/lines or content/guides
 node tools/build-blog.js       # rebuild blog pages after editing content/blog
 python -m http.server 8000     # static preview (blog index needs PHP)
 ```

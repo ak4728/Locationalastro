@@ -16,7 +16,12 @@ const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'content', 'blog');
 const OUT = path.join(ROOT, 'blog', '_data');
 const SITE = 'https://locationalastro.com';
-const ASSET_V = '3';
+const ASSET_V = '5';
+const ORG = {
+    '@type': 'Organization', '@id': SITE + '/#org', name: 'LocationalAstro', url: SITE + '/',
+    logo: { '@type': 'ImageObject', url: SITE + '/images/android-chrome-512x512.png', width: 512, height: 512 },
+    sameAs: ['https://bsky.app/profile/locationalastro.bsky.social', 'https://twitter.com/locationalastro']
+};
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -54,22 +59,28 @@ function head({ title, description, canonical, type, extra = '' }) {
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#080c18">
     <link rel="alternate" type="application/rss+xml" title="LocationalAstro blog" href="/blog/feed.xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/vendor/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/site.css?v=${ASSET_V}">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-652WT4X6XV"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-652WT4X6XV', { page_referrer: document.referrer.split('?')[0] });
+      // Query strings can hold birth details or a preview key; keep them out of analytics.
+      gtag('config', 'G-652WT4X6XV', { page_location: location.origin + location.pathname, page_referrer: document.referrer.split('?')[0] });
+      // Load the analytics library after the page itself has finished loading.
+      window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-652WT4X6XV';
+        document.head.appendChild(s);
+      });
     </script>${extra}
 </head>
 <body>
     <header class="nav">
         <div class="wrap nav-inner">
-            <a class="brand" href="/"><img src="/images/logo-small.png" alt="" width="36" height="36"><span>LocationalAstro</span></a>
+            <a class="brand" href="/"><img src="/images/logo-96.png" alt="" width="36" height="36"><span>LocationalAstro</span></a>
             <nav class="nav-links" aria-label="Main">
                 <a href="/#create">Create map</a>
                 <a href="/locational-astrology.html">Learn</a>
@@ -84,11 +95,15 @@ const foot = `
     <footer class="footer">
         <div class="wrap">
             <div class="footer-grid">
-                <div><a class="brand" href="/"><img src="/images/logo-small.png" alt="" width="36" height="36"><span>LocationalAstro</span></a><p style="margin-top:.6rem">A free locational astrology map, built as a hobby project.</p></div>
+                <div><a class="brand" href="/"><img src="/images/logo-96.png" alt="" width="36" height="36"><span>LocationalAstro</span></a><p style="margin-top:.6rem">A free locational astrology map, built as a hobby project.</p></div>
                 <nav aria-label="Footer">
                     <a href="/#create">Create map</a>
                     <a href="/locational-astrology.html">Learn</a>
+                    <a href="/lines/">Line meanings</a>
+                    <a href="/where-should-i-live/">Where to live</a>
                     <a href="/blog/">Blog</a>
+                    <a href="/about.html">About</a>
+                    <a href="/privacy.html">Privacy</a>
                     <a href="/blog/feed.xml">RSS</a>
                     <a href="https://twitter.com/locationalastro" rel="noopener">X / Twitter</a>
                     <a href="https://bsky.app/profile/locationalastro.bsky.social" rel="noopener">Bluesky</a>
@@ -112,11 +127,24 @@ posts.forEach((p, i) => {
     const minutes = Math.max(3, Math.round(words / 220));
     const url = `${SITE}/blog/${p.slug}`;
     const ld = {
-        '@context': 'https://schema.org', '@type': 'BlogPosting',
-        headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date,
-        mainEntityOfPage: url, image: `${SITE}/images/social-share.png`,
-        author: { '@type': 'Organization', name: 'LocationalAstro', url: SITE },
-        publisher: { '@type': 'Organization', name: 'LocationalAstro', logo: { '@type': 'ImageObject', url: `${SITE}/images/android-chrome-512x512.png` } }
+        '@context': 'https://schema.org',
+        '@graph': [
+            ORG,
+            {
+                '@type': 'BlogPosting',
+                headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date,
+                url, mainEntityOfPage: url, image: `${SITE}/images/social-share.png`, inLanguage: 'en',
+                author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] },
+                isPartOf: { '@type': 'Blog', name: 'LocationalAstro blog', url: `${SITE}/blog/` }
+            },
+            {
+                '@type': 'BreadcrumbList', itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'LocationalAstro', item: `${SITE}/` },
+                    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
+                    { '@type': 'ListItem', position: 3, name: p.title, item: url }
+                ]
+            }
+        ]
     };
     const page = head({
         title: `${p.title} | LocationalAstro`, description: p.description, canonical: url, type: 'article',
@@ -138,7 +166,7 @@ ${body}
 
                 <div class="article-cta">
                     <h3>See your own ${esc(p.planet)} lines</h3>
-                    <p>Enter your birth details and the story map opens on the ${esc(p.planet)} chapter, with the cities nearest each line.</p>
+                    <p>Enter your birth details and the story map opens on the ${esc(p.planet)} chapter, with the cities nearest each line. The <a href="/lines/${p.planet.toLowerCase()}/">guide to ${esc(p.planet)} lines</a> goes through all four.</p>
                     <p style="margin:0"><a class="btn btn-primary" href="/?focus=${encodeURIComponent(p.planet.toLowerCase())}#create">Draw my map</a></p>
                 </div>
                 <!--POSTNAV-->
@@ -153,8 +181,12 @@ ${body}
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(meta, null, 1));
 fs.writeFileSync(path.join(OUT, 'head.html'), head({
     title: 'Blog: Locational Astrology Sign by Sign | LocationalAstro',
-    description: 'Twelve essays on locational astrology, one for each zodiac sign: which lines to read first, what they are good for, and how to test them.',
-    canonical: `${SITE}/blog/`, type: 'website'
+    description: 'A twelve-part series on locational astrology, one zodiac sign each week: which lines to read first, what they are good for, and how to test them.',
+    canonical: `${SITE}/blog/`, type: 'website',
+    extra: `\n    <script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [ORG, { '@type': 'Blog', name: 'LocationalAstro blog', url: `${SITE}/blog/`, inLanguage: 'en', publisher: { '@id': ORG['@id'] } }]
+    })}</script>`
 }));
 fs.writeFileSync(path.join(OUT, 'foot.html'), foot);
 
