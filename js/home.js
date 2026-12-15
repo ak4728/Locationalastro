@@ -85,7 +85,7 @@
     function loadPosts() {
         var box = $('latestPosts');
         if (!box) return;
-        fetch('/blog/latest.php').then(function (r) { return r.ok ? r.json() : []; }).then(function (posts) {
+        fetch('/blog/latest.php' + (I18N.lang() === 'tr' ? '?lang=tr' : '')).then(function (r) { return r.ok ? r.json() : []; }).then(function (posts) {
             if (!posts || !posts.length) return;
             box.innerHTML = posts.slice(0, 3).map(function (p) {
                 return '<a class="post-card" href="' + I18N.esc(p.url) + '">' +

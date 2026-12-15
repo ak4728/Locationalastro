@@ -1,5 +1,6 @@
 <?php
 // JSON list of the newest published posts, used by the home page.
+// /blog/latest.php?lang=tr returns the Turkish edition.
 require __DIR__ . '/_lib.php';
 
 $out = array();

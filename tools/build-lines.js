@@ -22,7 +22,7 @@ const { types: TYPES, compare: COMPARE } = require('../content/lines/types.js');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://locationalastro.com';
-const ASSET_V = '5';
+const ASSET_V = '6';
 const MODIFIED = '2026-12-08';
 const ANGLES = ['AC', 'DC', 'MC', 'IC'];
 const CHAPTERS = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];

@@ -512,6 +512,43 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; display: flex; 
     .hero-grid > div > .hero-points { display: none; }
     .hero-grid .lede { font-size: 1rem; }
     .planet-row { flex-wrap: wrap; }
+
+    /* Nav: keep each link on one line and the logo round. */
+    .nav-inner { gap: 0.5rem; }
+    .brand { flex: none; }
+    .nav-links { gap: 0; min-width: 0; }
+    .nav-links a { white-space: nowrap; padding: 0.65rem 0.5rem; }
+    .nav-links .lang-btn { padding: 0.45rem 0.65rem; margin-left: 0.25rem; }
+
+    /* Blog index and articles. */
+    h1, h2, h3 { overflow-wrap: break-word; }
+    .post-card { padding: 1.15rem; }
+    .upcoming li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.35rem 0; }
+    .upcoming li span { flex: none; margin-left: 0; }
+    .article-head { padding-bottom: 1.4rem; }
+    .article-head .sign-badge { font-size: 2.6rem; margin-bottom: 0.7rem; }
+    .article-head h1 { font-size: clamp(1.85rem, 8vw, 2.1rem); }
+    .prose { font-size: 1.03rem; line-height: 1.7; padding-bottom: 3rem; }
+    .prose h2 { font-size: 1.45rem; margin-top: 2rem; }
+    .prose blockquote { font-size: 1.15rem; margin: 1.5rem 0; padding-left: 1rem; }
+    .prose .callout { padding: 1rem 1.05rem; }
+    /* Wide tables scroll inside themselves instead of widening the page. */
+    .prose table { display: block; overflow-x: auto; font-size: 0.9rem; }
+    .prose th, .prose td { padding: 0.5rem 0.5rem; }
+    .article-cta { padding: 1.25rem 1.1rem; }
+    .article-cta h3 { font-size: 1.3rem; }
+    .article-cta .btn { width: 100%; }
+    .post-nav { flex-direction: column; gap: 0; border-top: 1px solid var(--rule); }
+    .post-nav a { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--rule); text-align: left !important; }
+    .post-nav span:empty { display: none; }
+
+    /* Footer links become comfortable tap targets. */
+    .footer nav { gap: 0 1.1rem; }
+    .footer nav a { padding: 0.6rem 0; }
+}
+@media (max-width: 380px) {
+    .nav-links a { padding: 0.65rem 0.38rem; font-size: 0.84rem; }
+    .nav-links .lang-btn { padding: 0.4rem 0.55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

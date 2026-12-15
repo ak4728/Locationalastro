@@ -187,9 +187,10 @@ function turkish(file) {
         }
     ], indent));
 
-    // Links between the two Turkish pages; everything else stays where it is.
+    // Links between the Turkish pages and the Turkish blog; everything else stays where it is.
     html = html.replace(/href="\/(\?focus=[a-z-]+)?#create"/g, (m, q) => `href="/tr/${q || ''}#create"`)
         .replace(/href="\/locational-astrology\.html"/g, 'href="/tr/locational-astrology.html"')
+        .replace(/href="\/blog\/(feed\.xml)?"/g, (m, feed) => `href="/tr/blog/${feed || ''}"`)
         .replace(/(<a class="brand" href=")\/"/g, '$1/tr/"');
 
     const out = path.join(ROOT, 'tr', file);

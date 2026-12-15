@@ -18,6 +18,7 @@ Enter a birth date, time and place. The site draws where each planet was rising 
 | `css/site.css` | All styles |
 | `vendor/` | Leaflet, Astronomy Engine, tz-lookup (copied from `node_modules`) |
 | `content/blog/` | Blog sources: `posts.json` and one HTML fragment per post |
+| `content/blog/tr/` | Turkish translations: one fragment per post, and a `posts.json` with the translated titles and descriptions |
 | `tools/build-blog.js` | Builds `blog/_data/` from `content/blog/` |
 | `tools/build-pages.js` | Regenerates the FAQ blocks, structured data and per-planet section of `index.html` and `locational-astrology.html` from `js/i18n.js` |
 | `blog/*.php`, `sitemap.php` | Serve posts, index, feed and sitemap according to publish dates |
@@ -50,7 +51,9 @@ Each post in `content/blog/posts.json` has a `date`. The server shows a post, li
 
 To add or reschedule a post: edit `posts.json` (and add `content/blog/<slug>.html` for a new one), run `node tools/build-blog.js`, and deploy.
 
-To preview scheduled posts on the live site, open `/blog/?preview=KEY`, where `KEY` is the value in `blog/_preview-key.php`. That file is created at deploy time and is not committed.
+The blog has a Turkish edition at `/tr/blog/`, served by the same PHP files. A post appears there when `content/blog/tr/<slug>.html` exists and `content/blog/tr/posts.json` has its title and description; the date, slug and glyphs come from the English `posts.json`, so both editions publish on the same day and link to each other with `hreflang`.
+
+To preview scheduled posts on the live site, open `/blog/?preview=KEY` (or `/tr/blog/?preview=KEY`), where `KEY` is the value in `blog/_preview-key.php`. That file is created at deploy time and is not committed.
 
 ## Deploying
 

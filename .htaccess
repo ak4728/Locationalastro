@@ -25,6 +25,11 @@ RewriteRule ^(blog|lines)/_ - [F,L]
 
 # /blog/<slug> -> scheduled post
 RewriteRule ^blog/([a-z0-9-]+)/?$ blog/post.php?slug=$1 [L,QSA]
+
+# Turkish edition of the blog: same scripts, lang=tr.
+RewriteRule ^tr/blog/feed\.xml$ blog/feed.php?lang=tr [L]
+RewriteRule ^tr/blog/?$ blog/index.php?lang=tr [L,QSA]
+RewriteRule ^tr/blog/([a-z0-9-]+)/?$ blog/post.php?slug=$1&lang=tr [L,QSA]
 </IfModule>
 
 <IfModule mod_headers.c>

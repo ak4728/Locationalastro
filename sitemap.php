@@ -13,6 +13,7 @@ $urls = array(
     array('/locational-astrology.html', '2026-12-08'),
     array('/blog/', max($newest, '2026-12-08')),
     array('/tr/', '2026-12-08'),
+    array('/tr/blog/', max($newest, '2026-12-14')),
     array('/tr/locational-astrology.html', '2026-12-08'),
     array('/about.html', '2026-12-08'),
     array('/privacy.html', '2026-12-08'),
@@ -26,6 +27,9 @@ if (is_array($ref) && isset($ref['urls']) && is_array($ref['urls'])) {
 }
 foreach (array_reverse($live) as $p) {
     $urls[] = array('/blog/' . $p['slug'], max($p['date'], '2026-12-08'));
+}
+foreach (array_reverse(la_live_posts('tr')) as $p) {
+    $urls[] = array('/tr/blog/' . $p['slug'], max($p['date'], '2026-12-14'));
 }
 
 header('Content-Type: application/xml; charset=UTF-8');

@@ -19,27 +19,27 @@ echo $head;
 function la_card($p, $preview, $scheduled) {
     $html = '<a class="post-card" href="' . la_h(la_post_url($p, $preview && $scheduled)) . '">';
     $html .= '<span class="sign" aria-hidden="true">' . la_h($p['glyph']) . '</span>';
-    $html .= '<span class="meta">' . la_h($p['sign']) . ' &middot; ' . ($scheduled ? 'Scheduled ' : '') . la_h($p['date_label']) . '</span>';
+    $html .= '<span class="meta">' . la_h($p['sign']) . ' &middot; ' . ($scheduled ? la_h(la_t('scheduled')) : '') . la_h($p['date_label']) . '</span>';
     $html .= '<h3>' . la_h($p['title']) . '</h3><p>' . la_h($p['description']) . '</p></a>';
     return $html;
 }
 ?>
 <?php if ($preview): ?>
-    <div class="preview-flag">Preview mode: scheduled posts are visible to you only.</div>
+    <div class="preview-flag"><?php echo la_h(la_t('preview_index')); ?></div>
 <?php endif; ?>
     <main>
         <section class="sky hero">
             <div class="wrap">
-                <p class="eyebrow">The blog</p>
-                <h1 style="max-width:16ch">Locational astrology, sign by sign</h1>
-                <p class="lede">A twelve-part series, one sign of the zodiac each Monday. Not horoscopes: each takes a sign's ruling planet and asks what its lines on your map are actually good for, and how you would check.</p>
+                <p class="eyebrow"><?php echo la_h(la_t('eyebrow')); ?></p>
+                <h1 style="max-width:16ch"><?php echo la_h(la_t('h1')); ?></h1>
+                <p class="lede"><?php echo la_h(la_t('lede')); ?></p>
             </div>
         </section>
 
         <section class="section">
             <div class="wrap">
 <?php if (count($live) === 0): ?>
-                <p class="lede">The first post is on its way.</p>
+                <p class="lede"><?php echo la_h(la_t('first')); ?></p>
 <?php else: ?>
                 <div class="posts">
 <?php foreach ($live as $p): ?>
@@ -50,7 +50,7 @@ function la_card($p, $preview, $scheduled) {
 <?php endif; ?>
 
 <?php if ($preview && count($scheduled) > 0): ?>
-                <h2 style="margin-top:3rem">Scheduled</h2>
+                <h2 style="margin-top:3rem"><?php echo la_h(la_t('scheduled_h2')); ?></h2>
                 <div class="posts">
 <?php foreach ($scheduled as $p): ?>
                     <?php echo la_card($p, true, true); ?>
@@ -59,7 +59,7 @@ function la_card($p, $preview, $scheduled) {
                 </div>
 <?php elseif (count($scheduled) > 0): ?>
                 <div class="upcoming">
-                    <p class="eyebrow">Coming up, one each Monday</p>
+                    <p class="eyebrow"><?php echo la_h(la_t('coming')); ?></p>
                     <ul>
 <?php foreach ($scheduled as $p): ?>
                         <li><?php echo la_h($p['glyph'] . ' ' . $p['title']); ?><span><?php echo la_h($p['date_label']); ?></span></li>
@@ -72,9 +72,9 @@ function la_card($p, $preview, $scheduled) {
 
         <section class="section alt cta-band">
             <div class="wrap">
-                <h2>Read it on your own map</h2>
-                <p class="lede">Every post ends with something to look up. It takes about twenty seconds to draw yours.</p>
-                <p><a class="btn btn-primary" href="/#create">Create map</a></p>
+                <h2><?php echo la_h(la_t('cta_h2')); ?></h2>
+                <p class="lede"><?php echo la_h(la_t('cta_lede')); ?></p>
+                <p><a class="btn btn-primary" href="<?php echo la_t('home'); ?>#create"><?php echo la_h(la_t('cta_btn')); ?></a></p>
             </div>
         </section>
     </main>
