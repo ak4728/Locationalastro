@@ -9,12 +9,12 @@ $newest = count($live) ? $live[count($live) - 1]['date'] : '2026-12-07';
 // /map.html is left out on purpose: without birth details it is an empty
 // shell, and it carries a noindex tag.
 $urls = array(
-    array('/', '2026-12-15'),
-    array('/locational-astrology.html', '2026-12-15'),
+    array('/', '2026-12-16'),
+    array('/locational-astrology.html', '2026-12-16'),
     array('/blog/', max($newest, '2026-12-08')),
-    array('/tr/', '2026-12-15'),
+    array('/tr/', '2026-12-16'),
     array('/tr/blog/', max($newest, '2026-12-14')),
-    array('/tr/locational-astrology.html', '2026-12-15'),
+    array('/tr/locational-astrology.html', '2026-12-16'),
     array('/about.html', '2026-12-08'),
     array('/privacy.html', '2026-12-08'),
 );

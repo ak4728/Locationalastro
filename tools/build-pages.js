@@ -14,14 +14,14 @@ const ASTRO = require('../js/astro.js');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://locationalastro.com';
 const EN = I18N.STR.en;
-const MODIFIED = '2026-12-15';
+const MODIFIED = '2026-12-16';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const en = key => { if (EN[key] === undefined) throw new Error('Missing string: ' + key); return EN[key]; };
 
 const FAQ = {
-    'index.html': ['time', 'good', 'close', 'sci', 'priv'],
-    'locational-astrology.html': ['diff', 'acc', 'reloc', 'cross', 'best', 'none', 'travel']
+    'index.html': ['what', 'free', 'reading', 'time', 'good', 'close', 'sci', 'priv'],
+    'locational-astrology.html': ['diff', 'read', 'acc', 'reloc', 'cross', 'best', 'none', 'travel']
 };
 // Planets that have their own story chapter (and so a ?focus= deep link).
 const CHAPTERS = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
@@ -98,10 +98,11 @@ fill('index.html', {
     faq: indent => faqHtml(FAQ['index.html'], indent),
     ld: indent => ldScript([
         ORG,
-        { '@type': 'WebSite', '@id': SITE + '/#site', name: 'LocationalAstro', url: SITE + '/', publisher: { '@id': ORG['@id'] }, inLanguage: 'en' },
+        { '@type': 'WebSite', '@id': SITE + '/#site', name: 'LocationalAstro', alternateName: 'Locational Astro', url: SITE + '/', publisher: { '@id': ORG['@id'] }, inLanguage: 'en' },
         {
             '@type': 'WebApplication', name: 'LocationalAstro', url: SITE + '/',
-            description: 'Free astrocartography calculator: a personal map of planetary lines with a guided story map.',
+            description: 'Free astrocartography calculator: a personal astrocartography map (also called an astrocartography chart or locational astrology map) of planetary lines, drawn from a birth date, time and place, with a guided story map.',
+            keywords: 'astrocartography map, astrocartography chart, astrocartography calculator, free astrocartography reading, ACG map, astro map, locational astrology map, relocation astrology, astrolocality, planetary lines',
             applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', browserRequirements: 'Requires JavaScript',
             inLanguage: 'en', isAccessibleForFree: true,
             image: SITE + '/images/social-share.png', screenshot: SITE + '/images/sample-map.jpg',
@@ -132,6 +133,7 @@ fill('locational-astrology.html', {
             url: SITE + '/locational-astrology.html', mainEntityOfPage: SITE + '/locational-astrology.html',
             image: [SITE + '/images/sample-map.jpg', SITE + '/images/social-share.png'],
             datePublished: '2026-01-15', dateModified: MODIFIED, inLanguage: 'en',
+            keywords: 'locational astrology, astrocartography, astro cartography, ACG, astrocartography map, astrocartography chart, relocation astrology, relocation chart, astrolocality, travel astrology, local space astrology, geodetic astrology, astrogeography, planetary lines',
             author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] }
         },
         {
@@ -149,7 +151,7 @@ const TR = I18N.STR.tr;
 const TR_META = {
     'index.html': {
         title: 'LocationalAstro | Ücretsiz Astrokartografi ve Konumsal Astroloji Haritası',
-        description: 'Ücretsiz astrokartografi (konumsal astroloji) haritası: doğum tarihinizi, saatinizi ve yerinizi girin, gezegen çizgilerinizi görün, hikâye haritanızı izleyin.',
+        description: 'Ücretsiz astrokartografi haritası ve hesaplama (konumsal astroloji): doğum tarihinizi, saatinizi ve yerinizi girin, gezegen çizgilerinizi ve hikâyenizi görün.',
         ogTitle: 'LocationalAstro: haritanıza uyan yerleri bulun', type: 'WebPage'
     },
     'locational-astrology.html': {

@@ -23,7 +23,8 @@ const { types: TYPES, compare: COMPARE } = require('../content/lines/types.js');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://locationalastro.com';
 const ASSET_V = '6';
-const MODIFIED = '2026-12-08';
+const PUBLISHED = '2026-12-08';
+const MODIFIED = '2026-12-16';
 const ANGLES = ['AC', 'DC', 'MC', 'IC'];
 const CHAPTERS = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SAMPLE = { date: '1990-06-21', time: '09:30', place: 'Lisbon, Portugal', lat: 38.7223, lon: -9.1393, label: 'born 21 June 1990 at 09:30 in Lisbon' };
@@ -50,7 +51,7 @@ function page({ url, title, description, h1, lede, eyebrow, crumbs, body, badge 
             ORG,
             {
                 '@type': 'Article', headline: h1, description, url: canonical, mainEntityOfPage: canonical,
-                image: SITE + '/images/social-share.png', datePublished: MODIFIED, dateModified: MODIFIED, inLanguage: 'en',
+                image: SITE + '/images/social-share.png', datePublished: PUBLISHED, dateModified: MODIFIED, inLanguage: 'en',
                 author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] }
             },
             {
@@ -212,6 +213,7 @@ ASTRO.BODIES.forEach(b => {
                     <h3>In short</h3>
                     <p>${rich(c.short)} Themes: ${esc(en('theme.' + b.name))}.</p>
                 </div>
+                <p>Other names for the same four lines: the ${esc(b.name)} rising line is also called the ${esc(b.name)} Ascendant, ASC or AC line; the setting line is the ${esc(b.name)} Descendant, DSC or DC line; the overhead line is the ${esc(b.name)} Midheaven or MC line; and the underfoot line is the ${esc(b.name)} Imum Coeli or IC line.</p>
 ${sections}
 
                 <h2>What a ${esc(b.name)} line is good for</h2>
@@ -331,7 +333,7 @@ ${cta('See where your own lines run', '')}
 write('/lines/', page({
     url: '/lines/',
     title: 'Astrocartography Lines Explained: Every Planet and Line Type',
-    description: 'What every astrocartography line means: thirteen bodies from the Sun to Lilith, and the four line types, rising, setting, overhead and underfoot.',
+    description: 'What every astrocartography line means: thirteen bodies from the Sun to Lilith and four line types, rising (AC), setting (DC), overhead (MC), underfoot (IC).',
     h1: 'Astrocartography lines, explained', eyebrow: 'Line meanings',
     lede: 'An astrocartography map draws four lines for each of thirteen bodies, fifty-two in all. Start with the planet for the theme, then the line type for the part of life.',
     crumbs: [],
@@ -345,6 +347,9 @@ ${ASTRO.BODIES.map(b => `                    <a href="/lines/${slugOf(b.name)}/"
 ${ANGLES.map(a => `                    <a href="/lines/${TYPES[a].slug}/"><span class="glyph" aria-hidden="true">${a}</span><strong>${TYPES[a].name} line</strong><span>${esc(en(`angle.${a}.d`))}</span></a>`).join('\n')}
 ${Object.keys(COMPARE).map(k => `                    <a href="/lines/${k}/"><span class="glyph" aria-hidden="true">vs</span><strong>${esc(COMPARE[k].h1)}</strong><span>${esc(COMPARE[k].lede)}</span></a>`).join('\n')}
                 </div>
+
+                <h2>Other names for the lines</h2>
+                <p>Astrocartography lines are also called planetary lines, planet lines or ACG lines. Each of the four types has a traditional name too: a rising line is an Ascendant, ASC or AC line; a setting line is a Descendant, DSC or DC line; an overhead line is a Midheaven or MC line; and an underfoot line is an Imum Coeli or IC line. A Venus MC line and a Venus overhead line are the same line.</p>
 
                 <h2>Choosing a place</h2>
                 <p><a href="/where-should-i-live/">Where should I live?</a> maps common goals, such as career, love, home and rest, to the lines traditionally read for them. The <a href="/locational-astrology.html">guide to locational astrology</a> explains how the map is calculated and how to use it.</p>

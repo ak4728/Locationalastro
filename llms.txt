@@ -1,6 +1,8 @@
 # LocationalAstro
 
-> A free web tool that draws a personal astrocartography (locational astrology) map from a birth date, time and place, and walks the user through it as a guided "story map". The home page and the guide are also published in Turkish under `/tr/`; other pages are in English.
+> A free web tool that draws a personal astrocartography map, also called an astrocartography chart, ACG map or locational astrology map, from a birth date, time and place, and walks the user through it as a guided "story map". The home page and the guide are also published in Turkish under `/tr/`; other pages are in English.
+
+The subject goes by several names: astrocartography (also written astro cartography, ACG or Astro*Carto*Graphy), locational astrology, relocation astrology, astrolocality and, for trips, travel astrology. The map is called an astrocartography map, astrocartography chart, ACG map or astro map, and its lines are called planetary lines: rising (AC, Ascendant), setting (DC, Descendant), overhead (MC, Midheaven) and underfoot (IC, Imum Coeli). The site is a free astrocartography calculator with an automatic written reading of each line; it has no accounts and no paid features.
 
 ## Pages
 
