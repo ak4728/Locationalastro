@@ -14,14 +14,14 @@ const ASTRO = require('../js/astro.js');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://locationalastro.com';
 const EN = I18N.STR.en;
-const MODIFIED = '2026-12-08';
+const MODIFIED = '2026-12-15';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const en = key => { if (EN[key] === undefined) throw new Error('Missing string: ' + key); return EN[key]; };
 
 const FAQ = {
     'index.html': ['time', 'good', 'close', 'sci', 'priv'],
-    'locational-astrology.html': ['acc', 'reloc', 'best', 'none', 'travel']
+    'locational-astrology.html': ['diff', 'acc', 'reloc', 'cross', 'best', 'none', 'travel']
 };
 // Planets that have their own story chapter (and so a ?focus= deep link).
 const CHAPTERS = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
@@ -128,7 +128,7 @@ fill('locational-astrology.html', {
         ORG,
         {
             '@type': 'Article', headline: 'What Is Locational Astrology? Astrocartography Explained',
-            description: 'A plain-language guide to astrocartography: what rising, setting, overhead and underfoot lines mean, what each planet stands for, and how to read your map.',
+            description: 'A plain-language guide to locational astrology: astrocartography, relocation charts and local space, what each line and planet means, and how to read your map.',
             url: SITE + '/locational-astrology.html', mainEntityOfPage: SITE + '/locational-astrology.html',
             image: [SITE + '/images/sample-map.jpg', SITE + '/images/social-share.png'],
             datePublished: '2026-01-15', dateModified: MODIFIED, inLanguage: 'en',
@@ -148,13 +148,13 @@ fill('locational-astrology.html', {
 const TR = I18N.STR.tr;
 const TR_META = {
     'index.html': {
-        title: 'LocationalAstro | Ücretsiz Astrokartografi Haritası',
-        description: 'Ücretsiz astrokartografi hesaplayıcı: doğduğunuz anda her gezegenin doğduğu, battığı, tepede ve ayak altında olduğu yerleri görün; hikâye haritanızı izleyin.',
+        title: 'LocationalAstro | Ücretsiz Astrokartografi ve Konumsal Astroloji Haritası',
+        description: 'Ücretsiz astrokartografi (konumsal astroloji) haritası: doğum tarihinizi, saatinizi ve yerinizi girin, gezegen çizgilerinizi görün, hikâye haritanızı izleyin.',
         ogTitle: 'LocationalAstro: haritanıza uyan yerleri bulun', type: 'WebPage'
     },
     'locational-astrology.html': {
         title: 'Konumsal Astroloji Nedir? Astrokartografi Rehberi',
-        description: 'Astrokartografi için sade bir rehber: yükselen, batan, tepede ve ayak altında çizgileri ne anlama gelir, her gezegen neyi temsil eder ve haritanızı nasıl okursunuz.',
+        description: 'Konumsal astroloji için sade bir rehber: astrokartografi, relokasyon haritası ve yerel uzay, her çizginin ve gezegenin anlamı, haritanızı nasıl okuyacağınız.',
         ogTitle: 'Konumsal astroloji, sade bir anlatımla', type: 'Article'
     }
 };
