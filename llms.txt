@@ -19,7 +19,7 @@ The subject goes by several names: astrocartography (also written astro cartogra
 ## What the map shows
 
 - 52 lines: four for each of 13 bodies: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, mean North Node, Chiron, mean Lilith.
-- Story mode: ten chapters, one per planet from the Sun to Pluto, listing the nearest reference city to each line with its distance in kilometres, and a shortlist of cities near several lines.
+- Story mode: ten chapters, one per planet from the Sun to Pluto, listing up to three cities near each line with their distances in kilometres (the closest city, then the best-known cities nearby), the full list of cities and towns within 700 km of each line (every place above 15,000 people, about 23,000 worldwide), and a shortlist of cities near several lines.
 - Places: look up any town to list the lines within 700 km.
 
 ## Method

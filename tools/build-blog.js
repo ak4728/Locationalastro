@@ -22,7 +22,7 @@ const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'content', 'blog');
 const OUT = path.join(ROOT, 'blog', '_data');
 const SITE = 'https://locationalastro.com';
-const ASSET_V = '6';
+const ASSET_V = '7';
 const ORG = {
     '@type': 'Organization', '@id': SITE + '/#org', name: 'LocationalAstro', url: SITE + '/',
     logo: { '@type': 'ImageObject', url: SITE + '/images/android-chrome-512x512.png', width: 512, height: 512 },

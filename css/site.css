@@ -397,6 +397,26 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; display: flex; 
 .hit .km { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
 .hit .what { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; margin-top: 0.15rem; }
 .hit .txt { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
+.hit .area, .line-group .area { font-weight: 400; letter-spacing: 0; color: var(--muted); }
+/* Story chapters: one card per line, with the cities chosen for it underneath. */
+.line-group { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 0.75rem 0.85rem 0.2rem; }
+.line-group .what { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; margin: 0; }
+.line-group .txt { font-size: 0.88rem; color: var(--muted); margin: 0.3rem 0 0.55rem; }
+.city-rows { list-style: none; margin: 0; padding: 0; }
+.city-rows li { border-top: 1px solid var(--rule); }
+.city-rows .hit {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem;
+    background: none; border: 0; border-radius: 0; padding: 0.62rem 0;
+}
+.city-rows .hit:hover .where, .city-rows .hit:focus-visible .where { color: var(--brass); }
+.city-rows .country { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+.more-cities { border-top: 1px solid var(--rule); }
+.more-cities summary { cursor: pointer; padding: 0.62rem 0; font-size: 0.8rem; font-weight: 600; color: var(--brass); }
+.more-cities .city-rows .where { font-size: 1rem; }
+.more-body { padding-bottom: 0.3rem; }
+.more-find { margin: 0 0 0.5rem; padding: 0.55rem 0.7rem; font-size: 1rem; }
+.more-btn { display: block; width: 100%; padding: 0.75rem 0; border-top: 1px solid var(--rule); font-size: 0.8rem; font-weight: 600; text-align: left; text-decoration: none; }
+.more-list .note { margin: 0.4rem 0 0.6rem; }
 .story-nav { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 1.4rem; }
 .note { font-size: 0.82rem; color: var(--faint); margin-top: 1.2rem; }
 
@@ -546,9 +566,21 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; display: flex; 
     .footer nav { gap: 0 1.1rem; }
     .footer nav a { padding: 0.6rem 0; }
 }
+@media (max-width: 420px) {
+    /* Map header: the buttons need the whole bar, most of all with the longer Turkish labels. */
+    .chart-summary { display: none; }
+    .map-bar { gap: 0.4rem; padding: 0 0.5rem; justify-content: space-between; }
+    .map-actions { gap: 0.3rem; }
+    .icon-btn { padding: 0.4rem 0.5rem; font-size: 0.74rem; }
+    .map-actions .lang-btn { margin-left: 0; padding: 0.35rem 0.5rem; font-size: 0.74rem; }
+}
 @media (max-width: 380px) {
     .nav-links a { padding: 0.65rem 0.38rem; font-size: 0.84rem; }
     .nav-links .lang-btn { padding: 0.4rem 0.55rem; }
+}
+@media (max-width: 340px) {
+    .map-bar .brand { display: none; }
+    .map-bar { justify-content: flex-end; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

@@ -15,14 +15,14 @@ const path = require('path');
 global.Astronomy = require('astronomy-engine');
 global.tzlookup = require('tz-lookup');
 const ASTRO = require('../js/astro.js');
-const CITIES = require('../js/cities.js');
+const PLACES = ASTRO.indexPlaces(require('../js/world-cities.js'));
 const EN = require('../js/i18n.js').STR.en;
 const PLANETS = require('../content/lines/planets.js');
 const { types: TYPES, compare: COMPARE } = require('../content/lines/types.js');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://locationalastro.com';
-const ASSET_V = '6';
+const ASSET_V = '7';
 const PUBLISHED = '2026-12-08';
 const MODIFIED = '2026-12-16';
 const ANGLES = ['AC', 'DC', 'MC', 'IC'];
@@ -167,7 +167,7 @@ function write(url, html) {
 const cta = (label, focus) => `
                 <div class="article-cta">
                     <h3>${esc(label)}</h3>
-                    <p>Enter your birth date, time and place. The map is drawn in your browser, with the cities nearest each line and their distances.</p>
+                    <p>Enter your birth date, time and place. The map is drawn in your browser, with the cities near each line and their distances.</p>
                     <p style="margin:0"><a class="btn btn-primary" href="/${focus ? '?focus=' + focus : ''}#create">Draw my map</a></p>
                 </div>`;
 
@@ -178,18 +178,15 @@ const planetLinks = ASTRO.BODIES.map(b => ({ url: `/lines/${slugOf(b.name)}/`, l
 const typeLinks = ANGLES.map(a => ({ url: `/lines/${TYPES[a].slug}/`, label: `${esc(TYPES[a].name)} (${a})` }))
     .concat(Object.keys(COMPARE).map(k => ({ url: `/lines/${k}/`, label: esc(COMPARE[k].h1) })));
 
-// Worked example: the sample chart's lines and the reference city nearest each.
+// Worked example: the sample chart's lines and the cities the map lists for each.
 const sampleBirth = ASTRO.resolveBirthTime(SAMPLE.date, SAMPLE.time, SAMPLE.lat, SAMPLE.lon);
 const sampleLines = ASTRO.computeLines(ASTRO.computeChart(sampleBirth.utc, SAMPLE.lat, SAMPLE.lon));
-function nearest(planet, angle) {
+// The cities the map would list for one of the sample chart's lines: the same rule as the story.
+function picks(planet, angle) {
     const line = sampleLines.find(l => l.planet === planet && l.angle === angle);
-    let best = null;
-    CITIES.forEach(c => {
-        const km = ASTRO.distanceToLineKm(line, c.lat, c.lon).km;
-        if (km <= NEAR_KM && (!best || km < best.km)) best = { city: c, km };
-    });
-    return best;
+    return ASTRO.pickPlaces(ASTRO.placesNearLine(line, PLACES, NEAR_KM));
 }
+const kmText = km => km < 15 ? 'on the line' : Math.round(km / 10) * 10 + ' km';
 const sampleUrl = focus => '/map.html?' + new URLSearchParams({ date: SAMPLE.date, time: SAMPLE.time, place: SAMPLE.place, lat: SAMPLE.lat, lon: SAMPLE.lon }).toString()
     + (focus ? '&focus=' + focus : '');
 
@@ -203,10 +200,10 @@ ASTRO.BODIES.forEach(b => {
                 <p class="reading">${esc(en(`line.${b.name}.${a}`))}</p>
                 <p>${rich(c[a])}</p>`).join('\n');
     const rows = ANGLES.map(a => {
-        const n = nearest(b.name, a);
-        return `                        <tr><td><a href="/lines/${TYPES[a].slug}/">${TYPES[a].name}</a> (${a})</td><td>${n
-            ? `${esc(n.city.name)}, ${esc(n.city.country)}</td><td>${n.km < 15 ? 'on the line' : Math.round(n.km / 10) * 10 + ' km'}`
-            : 'No listed city within ' + NEAR_KM + ' km</td><td>—'}</td></tr>`;
+        const p = picks(b.name, a);
+        return `                        <tr><td><a href="/lines/${TYPES[a].slug}/">${TYPES[a].name}</a> (${a})</td><td>${p.length
+            ? p.map(n => `${esc(n.city.name)}${n.city.country !== n.city.name ? ', ' + esc(n.city.country) : ''} (${kmText(n.km)})`).join('<br>')
+            : 'No city within ' + NEAR_KM + ' km'}</td></tr>`;
     }).join('\n');
     const focus = CHAPTERS.includes(b.name) ? slug : '';
     const body = `                <div class="callout">
@@ -226,14 +223,14 @@ ${c.hard.map(g => `                    <li>${rich(g)}</li>`).join('\n')}
                 </ul>
 
                 <h2>A worked example</h2>
-                <p>Every chart puts these lines somewhere different. In the site’s sample chart (${esc(SAMPLE.label)}), the four ${esc(b.name)} lines pass closest to these cities from the map’s reference list:</p>
+                <p>Every chart puts these lines somewhere different. In the site’s sample chart (${esc(SAMPLE.label)}), the map lists these cities for the four ${esc(b.name)} lines:</p>
                 <table>
-                    <thead><tr><th>Line</th><th>Nearest city</th><th>Distance</th></tr></thead>
+                    <thead><tr><th>Line</th><th>Cities near it</th></tr></thead>
                     <tbody>
 ${rows}
                     </tbody>
                 </table>
-                <p>A line is usually treated as strong within about 300 km and noticeable out to about 700 km. <a href="${esc(sampleUrl(focus))}" rel="nofollow">Open the sample map</a> to see them drawn, or <a href="/${focus ? '?focus=' + focus : ''}#create">enter your own birth details</a>.</p>
+                <p>The map lists up to three cities for each line: the closest one, then the best-known cities nearby. The full list of cities and towns within 700 km is one tap away on the map itself. A line is usually treated as strong within about 300 km and noticeable out to about 700 km. <a href="${esc(sampleUrl(focus))}" rel="nofollow">Open the sample map</a> to see them drawn, or <a href="/${focus ? '?focus=' + focus : ''}#create">enter your own birth details</a>.</p>
 
                 <h2>How to test a ${esc(b.name)} line</h2>
                 <p>${rich(c.test)}</p>

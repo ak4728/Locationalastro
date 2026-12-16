@@ -7,6 +7,9 @@
     var STORY_PLANETS = ['Sun', 'Moon', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Mercury', 'Uranus', 'Neptune', 'Pluto'];
     var NEAR_KM = 700;     // a line is "noticeable" out to here
     var STRONG_KM = 400;   // used for the shortlist
+    var SHORT_TIER = 3;    // the shortlist keeps to well-known and large cities (tiers 1 to 3)
+    var SHORT_SPREAD_KM = 150;   // and to places at least this far apart
+    var MORE_STEP = 40;    // rows the full list of a line shows at a time
     var DASH = { AC: null, DC: '9 7', MC: null, IC: '2 7' };
     var COPIES = [-360, 0, 360];
     // Keep in step with .la-tiles in site.css: turns the standard OSM tiles into a dark basemap.
@@ -18,8 +21,10 @@
     var hidden = {};                // planet -> true when switched off
     var focused = null;             // planet highlighted by the story
     var pin = null;
-    var nearByLine = {};            // 'Planet|AC' -> [{ city, km }] nearest first
-    var nearByCity = [];            // [{ place, hits }]
+    var placeIndex = null;          // the place list in use, indexed (LAstro.indexPlaces)
+    var lineByKey = {};             // 'Planet|AC' -> line
+    var nearCache = {};             // 'Planet|AC' -> { all: [{ city, km }] nearest first, picks: the few the story lists }
+    var shortCache = null;
     var chapterIndex = 0, chapters = [];
     var bodyByName = {};
     LAstro.BODIES.forEach(function (b) { bodyByName[b.name] = b; });
@@ -59,14 +64,26 @@
     function lineTitle(planet, angle) {
         return bodyByName[planet].symbol + ' ' + planetName(planet) + ' · ' + t('a.' + angle) + ' (' + angle + ')';
     }
+    // Place names as the reader's language writes them (the place lists carry the Turkish ones).
+    function cityName(c) { return (I18N.lang() === 'tr' && c.tr) || c.name; }
+    function countryName(c) {
+        var name = (I18N.lang() === 'tr' && (c.ctr || LA_COUNTRIES_TR[c.country])) || c.country || '';
+        return name === cityName(c) ? '' : name;      // Singapore, Hong Kong: once is enough
+    }
+    // Lower case without accents, so "sanliurfa" finds Şanlıurfa.
+    function fold(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); }
+    // The line's name plus the part of life it is read for, e.g. "♀ Venus · setting (DC) · relationships".
+    function lineHead(planet, angle) {
+        return esc(lineTitle(planet, angle)) + '<span class="area"> · ' + esc(t('area.' + angle)) + '</span>';
+    }
     function kmText(km) { return km < 15 ? t('map.on') : t('map.km', { n: Math.round(km / 10) * 10 }); }
     function signText(s) { return s.symbol + ' ' + t('s.' + s.name); }
     function degText(s) { return Math.floor(s.degree) + '° ' + t('s.' + s.name); }
 
     function tipHtml(planet, angle) {
-        var near = nearByLine[planet + '|' + angle] || [];
+        var near = nearLine(planet, angle).picks;
         var extra = near.length ? '<div style="margin-top:.35rem;color:#a8a496">' +
-            near.slice(0, 3).map(function (n) { return esc(n.city.name); }).join(' · ') + '</div>' : '';
+            near.map(function (n) { return esc(cityName(n.city)); }).join(' · ') + '</div>' : '';
         return '<b style="color:' + bodyByName[planet].color + '">' + esc(lineTitle(planet, angle)) + '</b>' +
             esc(t('line.' + planet + '.' + angle)) + extra;
     }
@@ -82,7 +99,7 @@
         });
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19, crossOrigin: 'anonymous', className: 'la-tiles',
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · places: <a href="https://www.geonames.org/">GeoNames</a>'
         }).addTo(map);
 
         // Everything is drawn on three copies of the world so nothing goes
@@ -90,7 +107,7 @@
         COPIES.forEach(function (off) {
             LA_CITIES.forEach(function (c) {
                 L.circleMarker([c.lat, c.lon + off], { radius: 2.5, color: '#080c18', weight: 1, fillColor: '#ece6d8', fillOpacity: 0.8, renderer: canvas })
-                    .bindTooltip(esc(c.name) + ', ' + esc(c.country), { className: 'la-tip', direction: 'top' })
+                    .bindTooltip(function () { return esc(cityName(c)) + (countryName(c) ? ', ' + esc(countryName(c)) : ''); }, { className: 'la-tip', direction: 'top' })
                     .addTo(map);
             });
             L.marker([birth.lat, birth.lon + off], {
@@ -225,30 +242,77 @@
 
     /* ---------- proximity ---------- */
 
-    function computeNear() {
-        nearByCity = LAstro.linesNearPlaces(lines, LA_CITIES, NEAR_KM);
-        nearByLine = {};
-        nearByCity.forEach(function (row) {
-            row.hits.forEach(function (h) {
-                var k = h.planet + '|' + h.angle;
-                (nearByLine[k] || (nearByLine[k] = [])).push({ city: row.place, km: h.km });
-            });
-        });
-        Object.keys(nearByLine).forEach(function (k) { nearByLine[k].sort(function (a, b) { return a.km - b.km; }); });
+    function usePlaces(list) {
+        placeIndex = LAstro.indexPlaces(list);
+        nearCache = {};
+        shortCache = null;
+    }
+
+    // The places near one line, worked out the first time the line is asked for.
+    function nearLine(planet, angle) {
+        var k = planet + '|' + angle, near = nearCache[k];
+        if (!near) {
+            var all = lineByKey[k] ? LAstro.placesNearLine(lineByKey[k], placeIndex, NEAR_KM) : [];
+            near = nearCache[k] = { all: all, picks: LAstro.pickPlaces(all) };
+        }
+        return near;
+    }
+
+    // The full place list is large, so it arrives after the page is up. Until then the story runs
+    // on the well-known cities; when it lands, the chapter on screen is drawn again from it.
+    function loadWorld() {
+        var link = $('worldCities');
+        if (!link) return;
+        var s = document.createElement('script');
+        s.src = link.getAttribute('href');
+        s.onload = function () {
+            if (!window.LA_WORLD) return;
+            usePlaces(window.LA_WORLD);
+            var top = $('panel-story').scrollTop;
+            renderStory(false);
+            $('panel-story').scrollTop = top;
+        };
+        document.head.appendChild(s);
     }
 
     function hitsForPlace(lat, lon) {
         return LAstro.linesNearPlaces(lines, [{ lat: lat, lon: lon }], NEAR_KM)[0].hits;
     }
 
+    // The cities where the most story lines come close together.
     function shortlist() {
-        var rows = nearByCity.map(function (row) {
-            var hits = row.hits.filter(function (h) { return h.km <= STRONG_KM && STORY_PLANETS.indexOf(h.planet) !== -1; });
-            var score = hits.reduce(function (s, h) { return s + (1 - h.km / STRONG_KM); }, 0);
-            return { place: row.place, hits: hits, score: score };
-        }).filter(function (r) { return r.hits.length >= 2; });
+        if (shortCache) return shortCache;
+        var byPlace = new Map();
+        STORY_PLANETS.forEach(function (planet) {
+            LAstro.ANGLES.forEach(function (angle) {
+                var all = nearLine(planet, angle).all;
+                for (var i = 0; i < all.length && all[i].km <= STRONG_KM; i++) {
+                    var c = all[i].city;
+                    if (c.tier > SHORT_TIER) continue;
+                    var row = byPlace.get(c);
+                    if (!row) byPlace.set(c, row = { place: c, hits: [] });
+                    row.hits.push({ planet: planet, angle: angle, km: all[i].km });
+                }
+            });
+        });
+        var rows = [];
+        byPlace.forEach(function (row) {
+            if (row.hits.length < 2) return;
+            // Closeness decides, with the same head start for well-known cities as the chapters use.
+            var head = LAstro.PLACE_PICK.headStart[row.place.tier] || 0;
+            row.hits.sort(function (a, b) { return a.km - b.km; });
+            row.score = row.hits.reduce(function (s, h) { return s + (1 - Math.max(0, h.km - head) / STRONG_KM); }, 0);
+            rows.push(row);
+        });
         rows.sort(function (a, b) { return b.score - a.score; });
-        return rows.slice(0, 6);
+        // One city per area: a place close to a stronger one already listed is left out.
+        var out = [];
+        for (var i = 0; i < rows.length && out.length < 6; i++) {
+            var p = rows[i].place;
+            var crowded = out.some(function (o) { return LAstro.haversineKm(o.place.lat, o.place.lon, p.lat, p.lon) < SHORT_SPREAD_KM; });
+            if (!crowded) out.push(rows[i]);
+        }
+        return (shortCache = out);
     }
 
     /* ---------- story ---------- */
@@ -261,12 +325,56 @@
 
     function hitButton(city, km, planet, angle, withText) {
         var color = bodyByName[planet].color;
-        return '<li><button class="hit" type="button" data-lat="' + city.lat + '" data-lon="' + city.lon + '" data-name="' + esc(city.name) + '" data-planet="' + esc(planet) + '">' +
-            '<span class="top"><span class="where">' + esc(city.name) + (city.country ? '<span class="muted" style="font-family:var(--sans);font-size:.8rem"> ' + esc(city.country) + '</span>' : '') + '</span>' +
+        return '<li><button class="hit" type="button" data-lat="' + city.lat + '" data-lon="' + city.lon + '" data-name="' + esc(cityName(city)) + '" data-planet="' + esc(planet) + '">' +
+            '<span class="top"><span class="where">' + esc(cityName(city)) + (city.country ? '<span class="muted" style="font-family:var(--sans);font-size:.8rem"> ' + esc(countryName(city)) + '</span>' : '') + '</span>' +
             '<span class="km">' + esc(kmText(km)) + '</span></span>' +
-            '<span class="what" style="color:' + color + ';display:block">' + esc(lineTitle(planet, angle)) + '</span>' +
+            '<span class="what" style="color:' + color + ';display:block">' + lineHead(planet, angle) + '</span>' +
             (withText ? '<span class="txt" style="display:block">' + esc(t('line.' + planet + '.' + angle)) + '</span>' : '') +
             '</button></li>';
+    }
+
+    function cityRow(planet, n) {
+        var c = n.city;
+        return '<li><button class="hit" type="button" data-lat="' + c.lat + '" data-lon="' + c.lon + '" data-name="' + esc(cityName(c)) + '" data-planet="' + esc(planet) + '">' +
+            '<span class="where">' + esc(cityName(c)) + '<span class="country"> ' + esc(countryName(c)) + '</span></span>' +
+            '<span class="km">' + esc(kmText(n.km)) + '</span></button></li>';
+    }
+
+    // One card per line: what the line means once, the cities chosen for it, then a list of everything else in range.
+    function lineGroup(planet, g) {
+        return '<li class="line-group"><p class="what" style="color:' + bodyByName[planet].color + '">' + lineHead(planet, g.angle) + '</p>' +
+            '<p class="txt">' + esc(t('line.' + planet + '.' + g.angle)) + '</p>' +
+            '<ul class="city-rows">' + g.cities.map(function (n) { return cityRow(planet, n); }).join('') + '</ul>' +
+            (g.more ? '<details class="more-cities" data-line="' + esc(planet + '|' + g.angle) + '"><summary>' +
+                esc(t('story.more', { n: g.more.toLocaleString(I18N.lang()), km: NEAR_KM })) + '</summary></details>' : '') +
+            '</li>';
+    }
+
+    // The full list under a line is built when it is first opened: it can run to a couple of thousand places.
+    function openMore(box) {
+        if (box.querySelector('.more-body')) return;
+        var key = box.getAttribute('data-line').split('|'), near = nearLine(key[0], key[1]);
+        box._all = near.all;
+        box._rest = near.all.filter(function (n) { return near.picks.indexOf(n) === -1; });
+        box._shown = MORE_STEP;
+        box.insertAdjacentHTML('beforeend', '<div class="more-body">' +
+            (box._rest.length > MORE_STEP / 2 ? '<input type="search" class="more-find" autocomplete="off" placeholder="' + esc(t('story.more.find')) + '" aria-label="' + esc(t('story.more.find')) + '">' : '') +
+            '<div class="more-list"></div></div>');
+        fillMore(box);
+    }
+
+    function fillMore(box) {
+        var planet = box.getAttribute('data-line').split('|')[0];
+        var find = box.querySelector('.more-find'), q = find ? fold(find.value.trim()) : '';
+        // A search looks through every place near the line, the ones listed above it included.
+        var rows = q ? box._all.filter(function (n) {
+            return fold(n.city.name).indexOf(q) !== -1 || (n.city.tr ? fold(n.city.tr).indexOf(q) !== -1 : false);
+        }) : box._rest;
+        var left = rows.length - box._shown;
+        box.querySelector('.more-list').innerHTML = rows.length
+            ? '<ul class="city-rows">' + rows.slice(0, box._shown).map(function (n) { return cityRow(planet, n); }).join('') + '</ul>' +
+                (left > 0 ? '<button class="linklike more-btn" type="button" data-more="1">' + esc(t('story.more.show', { n: Math.min(MORE_STEP, left) })) + '</button>' : '')
+            : '<p class="note">' + esc(t('story.more.none')) + '</p>';
     }
 
     function chapterHtml(ch) {
@@ -292,9 +400,9 @@
                 '<h2><span class="glyph-lg" style="color:' + body.color + '">' + body.symbol + '</span>' + esc(t('story.' + p + '.h')) + '</h2>' +
                 '<p>' + esc(t('story.' + p + '.p')) + '</p>' +
                 '<p class="muted" style="font-size:.85rem">' + esc(planetName(p)) + ': ' + esc(degText(LAstro.signOf(pos.lon))) + '</p>';
-            var hits = planetHits(p);
-            if (hits.length) {
-                html += '<ul class="hit-list">' + hits.map(function (h) { return hitButton(h.city, h.km, p, h.angle, true); }).join('') + '</ul>';
+            var groups = planetGroups(p);
+            if (groups.length) {
+                html += '<ul class="hit-list">' + groups.map(function (g) { return lineGroup(p, g); }).join('') + '</ul>';
             } else {
                 html += '<p class="note">' + esc(t('story.nohits')) + '</p>';
             }
@@ -303,8 +411,8 @@
             html += '<p class="kicker">' + esc(t('story.end.k')) + '</p><h2>' + esc(t('story.end.h')) + '</h2><p>' + esc(t('story.end.p')) + '</p>';
             if (list.length) {
                 html += '<ul class="hit-list">' + list.map(function (r) {
-                    return '<li><button class="hit" type="button" data-lat="' + r.place.lat + '" data-lon="' + r.place.lon + '" data-name="' + esc(r.place.name) + '">' +
-                        '<span class="top"><span class="where">' + esc(r.place.name) + '<span class="muted" style="font-family:var(--sans);font-size:.8rem"> ' + esc(r.place.country) + '</span></span></span>' +
+                    return '<li><button class="hit" type="button" data-lat="' + r.place.lat + '" data-lon="' + r.place.lon + '" data-name="' + esc(cityName(r.place)) + '">' +
+                        '<span class="top"><span class="where">' + esc(cityName(r.place)) + '<span class="muted" style="font-family:var(--sans);font-size:.8rem"> ' + esc(countryName(r.place)) + '</span></span></span>' +
                         r.hits.map(function (h) {
                             return '<span class="what" style="display:block;color:' + bodyByName[h.planet].color + '">' + esc(lineTitle(h.planet, h.angle)) +
                                 ' <span class="km" style="font-weight:400">' + esc(kmText(h.km)) + '</span></span>';
@@ -317,14 +425,14 @@
         return html;
     }
 
-    // Nearest listed city to each of a planet's four lines, closest first.
-    function planetHits(planet) {
+    // The cities chosen for each of a planet's four lines, and how many more places are in range; the line with the closest city comes first.
+    function planetGroups(planet) {
         var out = [];
         LAstro.ANGLES.forEach(function (a) {
-            var near = nearByLine[planet + '|' + a];
-            if (near && near.length) out.push({ angle: a, city: near[0].city, km: near[0].km });
+            var near = nearLine(planet, a);
+            if (near.picks.length) out.push({ angle: a, cities: near.picks, more: near.all.length - near.picks.length });
         });
-        out.sort(function (x, y) { return x.km - y.km; });
+        out.sort(function (x, y) { return x.cities[0].km - y.cities[0].km; });
         return out;
     }
 
@@ -352,7 +460,8 @@
         map.closePopup();
         if (ch.type === 'planet') {
             setFocus(ch.planet);
-            showPlaces(planetHits(ch.planet).map(function (h) { return h.city; }));
+            // Frame the closest city on each line; the others are a tap away.
+            showPlaces(planetGroups(ch.planet).map(function (g) { return g.cities[0].city; }));
         } else if (ch.type === 'intro') {
             setFocus(null);
             flyTo(birth.lat, birth.lon, 3);
@@ -413,7 +522,7 @@
             html += '<p class="muted" style="font-size:.85rem">' + esc(t('map.places.within', { km: NEAR_KM })) + '</p><ul class="hit-list">' +
                 hits.map(function (h) {
                     return '<li><div class="hit" style="cursor:default"><span class="top"><span class="what" style="color:' + bodyByName[h.planet].color + '">' +
-                        esc(lineTitle(h.planet, h.angle)) + '</span><span class="km">' + esc(kmText(h.km)) + '</span></span>' +
+                        lineHead(h.planet, h.angle) + '</span><span class="km">' + esc(kmText(h.km)) + '</span></span>' +
                         '<span class="txt" style="display:block">' + esc(t('line.' + h.planet + '.' + h.angle)) + '</span></div></li>';
                 }).join('') + '</ul>';
         }
@@ -546,7 +655,13 @@
 
         $('panel-story').addEventListener('click', function (e) {
             var go = e.target.closest('[data-go]'), ch = e.target.closest('[data-ch]'), hit = e.target.closest('.hit[data-lat]');
-            if (go) goChapter(chapterIndex + parseInt(go.getAttribute('data-go'), 10));
+            var more = e.target.closest('[data-more]');
+            if (more) {
+                var box = more.closest('.more-cities');
+                box._shown += MORE_STEP;
+                fillMore(box);
+            }
+            else if (go) goChapter(chapterIndex + parseInt(go.getAttribute('data-go'), 10));
             else if (ch) goChapter(parseInt(ch.getAttribute('data-ch'), 10));
             else if (hit) {
                 var lat = parseFloat(hit.getAttribute('data-lat')), lon = parseFloat(hit.getAttribute('data-lon'));
@@ -554,6 +669,16 @@
                 if (planet) setFocus(planet);
                 dropPin(lat, flyTo(lat, lon, 5), hit.getAttribute('data-name'));
             }
+        });
+        // toggle does not bubble, so it is caught on the way down.
+        $('panel-story').addEventListener('toggle', function (e) {
+            if (e.target.classList && e.target.classList.contains('more-cities') && e.target.open) openMore(e.target);
+        }, true);
+        $('panel-story').addEventListener('input', function (e) {
+            if (!e.target.classList.contains('more-find')) return;
+            var box = e.target.closest('.more-cities');
+            box._shown = MORE_STEP;
+            fillMore(box);
         });
         $('panel-lines').addEventListener('click', function (e) {
             var all = e.target.closest('[data-all]'), btn = e.target.closest('[data-planet]');
@@ -583,7 +708,8 @@
 
         chart = LAstro.computeChart(resolved.utc, birth.lat, birth.lon);
         lines = LAstro.computeLines(chart);
-        computeNear();
+        lines.forEach(function (l) { lineByKey[l.planet + '|' + l.angle] = l; });
+        usePlaces(window.LA_WORLD || LA_CITIES);
         buildChapters();
         buildMap();
         renderSummary(); renderLegend(); renderPlaces();
@@ -599,5 +725,6 @@
         if (start > 0) setTimeout(function () { goChapter(start); }, 400);
         document.title = birth.place.split(',')[0] + ' · ' + document.title;
         window.LAMap = { map: map, lines: lines, chart: chart, goChapter: goChapter, selectTab: selectTab };
+        if (!window.LA_WORLD) loadWorld();
     });
 })();

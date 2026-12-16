@@ -368,6 +368,16 @@
         return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(a)));
     }
 
+    // How far along the stretch a-b a place is closest to it: 0 at a, 1 at b.
+    // Measured on a local flat projection centred on the place (degrees).
+    function closestOnStretch(a, b, lat, lon, cosLat) {
+        var ax = wrap180(a[1] - lon) * cosLat, ay = a[0] - lat;
+        var bx = wrap180(b[1] - lon) * cosLat, by = b[0] - lat;
+        var dx = bx - ax, dy = by - ay;
+        var len2 = dx * dx + dy * dy;
+        return len2 === 0 ? 0 : Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2));
+    }
+
     // Shortest distance from a place to a line, and the closest point on it.
     function distanceToLineKm(line, lat, lon) {
         var best = { km: Infinity, lat: null, lon: null };
@@ -375,12 +385,7 @@
         line.segments.forEach(function (seg) {
             for (var i = 0; i < seg.length - 1; i++) {
                 var a = seg[i], b = seg[i + 1];
-                // Local flat projection centred on the place (degrees).
-                var ax = wrap180(a[1] - lon) * cosLat, ay = a[0] - lat;
-                var bx = wrap180(b[1] - lon) * cosLat, by = b[0] - lat;
-                var dx = bx - ax, dy = by - ay;
-                var len2 = dx * dx + dy * dy;
-                var t = len2 === 0 ? 0 : Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2));
+                var t = closestOnStretch(a, b, lat, lon, cosLat);
                 var pLat = a[0] + (b[0] - a[0]) * t;
                 var pLon = a[1] + (b[1] - a[1]) * t;
                 var km = haversineKm(lat, lon, pLat, pLon);
@@ -406,6 +411,122 @@
         });
     }
 
+    /* ---------- many places at once ---------- */
+
+    /*
+     * A place list sorted into rows one degree of latitude deep, each row ordered by longitude.
+     * Build it once for a list and hand it to placesNearLine.
+     */
+    function indexPlaces(places) {
+        var rows = [], i;
+        for (i = 0; i < 180; i++) rows.push({ places: [], lons: [] });
+        places.forEach(function (p) { rows[Math.max(0, Math.min(179, Math.floor(p.lat) + 90))].places.push(p); });
+        rows.forEach(function (row) {
+            row.places.sort(function (a, b) { return a.lon - b.lon; });
+            row.lons = row.places.map(function (p) { return p.lon; });
+        });
+        return rows;
+    }
+
+    // First position in a sorted list whose value is at least x (or, with after, greater than x).
+    function sortedIndex(sorted, x, after) {
+        var lo = 0, hi = sorted.length;
+        while (lo < hi) {
+            var mid = (lo + hi) >> 1;
+            if (sorted[mid] < x || (after && sorted[mid] === x)) lo = mid + 1; else hi = mid;
+        }
+        return lo;
+    }
+
+    /*
+     * The places within maxKm of one line: [{ city, km }], nearest first. The distances are the
+     * ones distanceToLineKm gives. Each stretch of the line is only measured against the places
+     * around it, which keeps this quick for tens of thousands of places.
+     */
+    function placesNearLine(line, index, maxKm) {
+        var reach = maxKm / (EARTH_RADIUS_KM * DEG) + 0.01;      // maxKm in degrees of latitude
+        var sinHalf = Math.sin(maxKm / EARTH_RADIUS_KM / 2);
+        var best = new Map();
+
+        function measure(a, b, row, from, to) {
+            for (var i = from; i < to; i++) {
+                var p = row.places[i];
+                var t = closestOnStretch(a, b, p.lat, p.lon, Math.cos(p.lat * DEG));
+                var km = haversineKm(p.lat, p.lon, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+                if (km <= maxKm && !(km >= best.get(p))) best.set(p, km);
+            }
+        }
+
+        line.segments.forEach(function (seg) {
+            for (var i = 0; i < seg.length - 1; i++) {
+                var a = seg[i], b = seg[i + 1];
+                var south = Math.min(a[0], b[0]), north = Math.max(a[0], b[0]);
+                var west = Math.min(a[1], b[1]), east = Math.max(a[1], b[1]);
+                var first = Math.max(0, Math.floor(south - reach) + 90), last = Math.min(179, Math.floor(north + reach) + 90);
+                for (var r = first; r <= last; r++) {
+                    var row = index[r], n = row.lons.length;
+                    if (!n) continue;
+                    // The row, and the part of the stretch a place in it can reach, where they come nearest a pole.
+                    var polar = Math.max(Math.abs(r - 90), Math.abs(r - 89),
+                        Math.abs(Math.max(south, r - 90 - reach)), Math.abs(Math.min(north, r - 89 + reach)));
+                    // How many degrees east or west of the stretch such a place can lie and still be within maxKm.
+                    var s = sinHalf / Math.cos(Math.min(polar, 89.9) * DEG);
+                    var w = s >= 1 ? 360 : 2 * Math.asin(s) / DEG + 0.01;
+                    if (east - west + 2 * w >= 360) { measure(a, b, row, 0, n); continue; }
+                    measure(a, b, row, sortedIndex(row.lons, west - w), sortedIndex(row.lons, east + w, true));
+                    // The window can run past the date line on either side.
+                    if (west - w < -180) measure(a, b, row, sortedIndex(row.lons, west - w + 360), n);
+                    if (east + w > 180) measure(a, b, row, 0, sortedIndex(row.lons, east + w - 360, true));
+                }
+            }
+        });
+
+        var out = [];
+        best.forEach(function (km, place) { out.push({ city: place, km: km }); });
+        return out.sort(function (x, y) { return x.km - y.km; });
+    }
+
+    /*
+     * How the story chooses the places it lists for one line. Only cities are in the running
+     * (tier 1 to cityTier in cities.js and world-cities.js); towns stand in when no city is in
+     * range.
+     *   - The closest city always gets a slot. Every city nearer than onLineKm counts as on the
+     *     line, and of those the best known is taken as the closest.
+     *   - The other slots go first to well-known cities (tier 1 to knownTier) within knownKm of
+     *     the line, then to whatever is nearest. Within each group a tier 1 or 2 city ranks as if
+     *     it were headStart km closer.
+     *   - A city within spreadKm of one already chosen is left out unless it is the better known
+     *     of the two, so that a metropolis and its neighbours do not fill the list.
+     */
+    var PLACE_PICK = { count: 3, headStart: { 1: 150, 2: 60 }, spreadKm: 100, cityTier: 4, knownTier: 2, knownKm: 400, onLineKm: 15 };
+
+    /* near: [{ city: { lat, lon, tier }, km }]. Returns at most opts.count of them, nearest first. */
+    function pickPlaces(near, opts) {
+        opts = opts || PLACE_PICK;
+        if (opts.cityTier) {
+            var cities = near.filter(function (n) { return !(n.city.tier > opts.cityTier); });
+            if (cities.length) near = cities;
+        }
+        if (!near.length || opts.count < 1) return [];
+        var head = opts.headStart || {}, spread = opts.spreadKm || 0, onLine = opts.onLineKm || 0;
+        var byKm = function (a, b) { return a.km - b.km; };
+        var reach = function (n) { return n.km < onLine ? 0 : n.km; };
+        var known = function (n) { return n.city.tier <= opts.knownTier && n.km <= opts.knownKm ? 0 : 1; };
+        var rank = function (n) { return n.km - (head[n.city.tier] || 0); };
+        var closest = near.slice().sort(function (a, b) { return (reach(a) - reach(b)) || (a.city.tier - b.city.tier) || byKm(a, b); })[0];
+        var ranked = near.slice().sort(function (a, b) { return (known(a) - known(b)) || (rank(a) - rank(b)) || byKm(a, b); });
+        var out = [closest];
+        for (var i = 0; i < ranked.length && out.length < opts.count; i++) {
+            var n = ranked[i], skip = n === closest;
+            for (var j = 0; j < out.length && !skip; j++) {
+                var o = out[j];
+                skip = !(n.city.tier < o.city.tier) && haversineKm(o.city.lat, o.city.lon, n.city.lat, n.city.lon) < spread;
+            }
+            if (!skip) out.push(n);
+        }
+        return out.sort(byKm);
+    }
+
     return {
         BODIES: BODIES, ANGLES: ANGLES, SIGNS: SIGNS,
         norm360: norm360, wrap180: wrap180, signOf: signOf,
@@ -414,6 +535,8 @@
         bodyPosition: bodyPosition, chironHelio: chironHelio, CHIRON_STATES: CHIRON_STATES,
         computeChart: computeChart, computeLines: computeLines,
         splitAtAntimeridian: splitAtAntimeridian,
-        haversineKm: haversineKm, distanceToLineKm: distanceToLineKm, linesNearPlaces: linesNearPlaces
+        haversineKm: haversineKm, distanceToLineKm: distanceToLineKm, linesNearPlaces: linesNearPlaces,
+        indexPlaces: indexPlaces, placesNearLine: placesNearLine,
+        PLACE_PICK: PLACE_PICK, pickPlaces: pickPlaces
     };
 });

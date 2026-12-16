@@ -171,5 +171,85 @@ charts.forEach(c => {
     check('antimeridian split', segs.length === 2 && segs[0][segs[0].length - 1][1] === 180 && segs[1][0][1] === -180, JSON.stringify(segs));
 }
 
+/* Which cities the story lists for a line: distance, a head start for well-known places, no near-duplicates */
+{
+    const city = (name, lat, lon, tier) => ({ name, lat, lon, tier });
+    const names = list => list.map(n => n.city.name).join(',');
+    const far = [city('A', 0, 0, 3), city('B', 0, 10, 3), city('C', 0, 20, 3), city('D', 0, 30, 3)];
+    const plain = L.pickPlaces(far.map((c, i) => ({ city: c, km: 400 - i * 100 })));
+    check('picks: equal tiers go by distance, three at most, nearest first', names(plain) === 'D,C,B', names(plain));
+
+    // A world city 140 km out outranks a little-known one 100 km out.
+    const mixed = [{ city: city('Small', 0, 0, 3), km: 100 }, { city: city('World', 0, 10, 1), km: 140 },
+        { city: city('OnLine', 0, 20, 3), km: 0 }, { city: city('Other', 0, 30, 3), km: 90 }];
+    const picked = L.pickPlaces(mixed);
+    check('picks: well-known city gets a head start', names(picked) === 'OnLine,Other,World', names(picked));
+
+    // The closest city keeps a slot however obscure it is, and however many world cities are in range.
+    const crowd = [{ city: city('Obscure', 0, 0, 3), km: 40 }, { city: city('W1', 0, 10, 1), km: 100 },
+        { city: city('W2', 0, 20, 1), km: 120 }, { city: city('W3', 0, 30, 1), km: 140 }];
+    check('picks: the closest city is always listed', names(L.pickPlaces(crowd)) === 'Obscure,W1,W2', names(L.pickPlaces(crowd)));
+    check('picks: with one slot it is the closest', names(L.pickPlaces(crowd, { count: 1, headStart: L.PLACE_PICK.headStart, spreadKm: 100 })) === 'Obscure');
+
+    // Two cities 30 km apart count as one place, unless the second is the better known of the two.
+    const twins = [{ city: city('Twin', 22.54, 114.06, 2), km: 5 }, { city: city('Hub', 22.32, 114.17, 1), km: 25 }, { city: city('Away', 14.6, 121.0, 2), km: 600 }];
+    check('picks: a better-known neighbour is still listed', names(L.pickPlaces(twins)) === 'Twin,Hub,Away', names(L.pickPlaces(twins)));
+    const suburb = [{ city: city('Main', 22.32, 114.17, 1), km: 10 }, { city: city('Suburb', 22.54, 114.06, 3), km: 12 }, { city: city('Far', 14.6, 121.0, 3), km: 300 }];
+    check('picks: a lesser-known neighbour is not', names(L.pickPlaces(suburb)) === 'Main,Far', names(L.pickPlaces(suburb)));
+    check('picks: nothing near gives an empty list', L.pickPlaces([]).length === 0);
+
+    // Two cities both on the line: the better known one is "the closest", whichever is a few km nearer.
+    const onLine = [{ city: city('Minor', 0, 0, 4), km: 2 }, { city: city('Capital', 0, 5, 3), km: 9 }, { city: city('Third', 0, 10, 4), km: 60 }];
+    check('picks: on the line, the better-known city is the closest', names(L.pickPlaces(onLine, { count: 1, onLineKm: 15 })) === 'Capital');
+    // Well-known cities in the strong zone are listed ahead of nearer ordinary ones; beyond it they are not.
+    const zone = [{ city: city('Near', 0, 0, 4), km: 5 }, { city: city('Plain1', 0, 5, 4), km: 20 }, { city: city('Plain2', 0, 10, 4), km: 30 },
+        { city: city('Famous', 0, 15, 2), km: 350 }, { city: city('TooFar', 0, 20, 2), km: 650 }];
+    check('picks: well-known cities within the strong zone come first', names(L.pickPlaces(zone)) === 'Near,Plain1,Famous', names(L.pickPlaces(zone)));
+
+    const C = require('../js/cities.js');
+    check('cities: every one has a tier of 1, 2 or 3', C.every(c => [1, 2, 3].indexOf(c.tier) !== -1));
+    check('cities: names are unique', new Set(C.map(c => c.name)).size === C.length);
+    check('cities: coordinates are in range', C.every(c => Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180));
+    const missing = [...new Set(C.map(c => c.country))].filter(k => !C.COUNTRIES_TR[k]);
+    check('cities: every country has a Turkish name', missing.length === 0, missing.join(', '));
+    const trNames = C.map(c => c.tr || c.name);
+    check('cities: Turkish names are unique', new Set(trNames).size === C.length, trNames.filter((n, i) => trNames.indexOf(n) !== i).join(', '));
+
+    // Towns only stand in when no city is in range.
+    const aTown = { name: 'Town', lat: 0, lon: 0, tier: 5 }, aCity = { name: 'City', lat: 0, lon: 3, tier: 4 };
+    check('picks: a city is listed ahead of a closer town', names(L.pickPlaces([{ city: aTown, km: 5 }, { city: aCity, km: 300 }])) === 'City');
+    check('picks: towns are listed when no city is near', names(L.pickPlaces([{ city: aTown, km: 5 }])) === 'Town');
+
+    // The full place list, and the quick way of finding the places near a line.
+    const W = require('../js/world-cities.js');
+    check('world: more than 20,000 places', W.length > 20000, String(W.length));
+    check('world: every one has a tier of 1 to 5', W.every(c => [1, 2, 3, 4, 5].indexOf(c.tier) !== -1));
+    check('world: coordinates are in range', W.every(c => Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180 && !isNaN(c.lat) && !isNaN(c.lon)));
+    check('world: every place has a name, a country and its Turkish name', W.every(c => c.name && c.country && c.ctr));
+    const lost = C.filter(c => !W.some(w => w.name === c.name && w.tier === c.tier && w.lat === c.lat && w.lon === c.lon && (w.tr || '') === (c.tr || '')));
+    check('world: every hand-kept city is in it unchanged', lost.length === 0, lost.map(c => c.name).join(', '));
+    check('world: well-known tiers come only from the hand-kept list', W.filter(c => c.tier < 3).length === C.filter(c => c.tier < 3).length);
+    const konya = W.filter(c => c.name === 'Konya')[0];
+    check('world: Konya is a city in Türkiye', !!konya && konya.tier === 3 && konya.ctr === 'Türkiye');
+    check('world: Turkish names are carried', W.some(c => c.name === 'Thessaloníki' && c.tr === 'Selanik') && W.some(c => c.name === 'Istanbul' && c.tr === 'İstanbul'));
+
+    const born = L.resolveBirthTime('1990-06-21', '09:30', 38.7223, -9.1393);
+    const lines = L.computeLines(L.computeChart(born.utc, 38.7223, -9.1393));
+    const index = L.indexPlaces(W);
+    const sample = W.filter((c, i) => i % 23 === 0);
+    let differs = 0, found = 0;
+    lines.filter((l, i) => i % 5 === 0).forEach(line => {
+        const quick = new Map(L.placesNearLine(line, index, 700).map(n => [n.city, n.km]));
+        found += quick.size;
+        sample.forEach(c => {
+            const km = L.distanceToLineKm(line, c.lat, c.lon).km;
+            if (km <= 700 ? quick.get(c) !== km : quick.has(c)) differs++;
+        });
+    });
+    check('near: the quick search agrees with the plain distance for every place tried', differs === 0 && found > 1000, differs + ' differ, ' + found + ' found');
+    const one = L.placesNearLine(lines[0], index, 700);
+    check('near: the result is nearest first', one.every((n, i) => i === 0 || n.km >= one[i - 1].km));
+}
+
 console.log(passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

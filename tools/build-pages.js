@@ -111,7 +111,7 @@ fill('index.html', {
                 'Rising, setting, overhead and underfoot lines for 13 bodies: Sun, Moon, Mercury to Pluto, North Node, Chiron and Lilith',
                 'Positions from a full ephemeris, not approximations',
                 'Historical time zones and daylight saving time looked up automatically',
-                'Guided story map with the cities nearest each line and their distances',
+                'Guided story map with up to three cities near each line and their distances',
                 'Place lookup that lists the lines within 700 km of any town',
                 'Computed in the browser; birth details are not stored on the server'
             ],
